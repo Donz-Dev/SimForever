@@ -21,6 +21,7 @@ export interface StatConversions {
   readonly agilityPerCritPercent: number | null;
   /** Agility needed for 1% dodge. null if agility gives none. */
   readonly agilityPerDodgePercent: number | null;
+  /** Health per point of stamina ABOVE `STAMINA_LOW_POINTS`. */
   readonly hitPointsPerStamina: number;
   readonly manaPerIntellect: number;
   /** Intellect needed for 1% spell crit. null if intellect gives none. */
@@ -43,10 +44,34 @@ export interface StatConversions {
   readonly baseParryPercent: number;
 }
 
+/**
+ * STAMINA IS TWO RATES, the first twenty points and the rest.
+ *
+ * ----------------------------------------------------------------------------
+ * The ruleset owner, 2026-12-04: "Stamina now provides 15 health per point of
+ * Stamina above 20 points (was 10 health per point)." Asked what the first 20
+ * give, they ruled Classic's rule: 1 health each.
+ *
+ * THE OLD CONVERSION HAD NO THRESHOLD AT ALL: every point gave 10, the first
+ * twenty included, so a character carried 180 health the rule never gave it.
+ * A larger pool also changes rage, since rage from damage taken is `D x 10 / H`.
+ * ----------------------------------------------------------------------------
+ */
+export const STAMINA_LOW_POINTS = 20;
+export const HIT_POINTS_PER_LOW_STAMINA = 1;
+
+/** Health from a stamina total: 1 a point for the first 20, the class rate above. */
+export function hitPointsFromStamina(stamina: number, perPointAbove: number): number {
+  const low = Math.min(Math.max(stamina, 0), STAMINA_LOW_POINTS);
+  const high = Math.max(stamina - STAMINA_LOW_POINTS, 0);
+  return low * HIT_POINTS_PER_LOW_STAMINA + high * perPointAbove;
+}
+
 /** Shared by every class: the conversions that never vary. */
 const COMMON = {
   armorPerAgility: 2,
-  hitPointsPerStamina: 10,
+  // 15 since the owner's 2026-12-04 note (was 10), above the first 20 points.
+  hitPointsPerStamina: 15,
   /*
    * Twenty strength is a point of block value, for everyone.
    *
@@ -246,7 +271,7 @@ export function deriveFromPrimaries(
     blockValue: ratio(strength, conversions.strengthPerBlockValue),
     spellCritChance: ratio(intellect, conversions.intellectPerSpellCritPercent),
     manaPer5: spirit * conversions.manaPer5PerSpirit,
-    hitPoints: stamina * conversions.hitPointsPerStamina,
+    hitPoints: hitPointsFromStamina(stamina, conversions.hitPointsPerStamina),
     mana: intellect * conversions.manaPerIntellect,
   };
 }

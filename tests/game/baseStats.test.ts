@@ -22,6 +22,11 @@ import { createPlayer } from '../../src/game/actors/createPlayer';
  * off the sheet independently and will fail if the generator misreads a column,
  * shifts a row, or silently drops an entry.
  */
+
+/** The owner's rule, written out by hand: 1 health a point for the first 20 stamina, 15 above. */
+const staminaHealth = (stamina: number): number =>
+  Math.min(stamina, 20) * 1 + Math.max(stamina - 20, 0) * 15;
+
 describe('generated base stats match the spreadsheet', () => {
   it('reads a simple row correctly (Human Warrior)', () => {
     expect(baseStatsFor('human', 'warrior')).toEqual({
@@ -251,14 +256,15 @@ describe('createPlayer uses base stats', () => {
 
     // Everything else is base plus what the conversions add.
     /*
-     * 1509 + 112 stamina * 10, AND THEN TAUREN ENDURANCE'S +5%.
+     * 1509 + 20 stamina * 1 + 92 stamina * 15, AND THEN TAUREN ENDURANCE'S +5%.
      *
-     * Written out as the two steps it is rather than as 2760, because the
-     * racial is the thing that could silently stop applying: 2629 is what the
-     * base stats and the conversion give, and `Math.round(2629 * 1.05)` is what
-     * a Tauren has. An Orc Warrior with the same gear has 2629.
+     * Written out as the two steps it is, because the racial is the thing that
+     * could silently stop applying: 2909 is what the base stats and the
+     * conversion give (2629 at the old 10 a point), and `Math.round(2909 *
+     * 1.05)` is what a Tauren has.
      */
-    expect(player.health.maximum).toBe(Math.round(2629 * 1.05)); // 2760
+    expect(1509 + 20 + 92 * 15).toBe(2909);
+    expect(player.health.maximum).toBe(Math.round(2909 * 1.05)); // 3054
     expect(player.stats.get('attackPower')).toBe(410); // 160 + 125 str * 2
     expect(player.stats.get('armor')).toBe(150); // 75 agi * 2
     expect(player.stats.get('critChance')).toBeCloseTo(4.89, 6); // 1.14 + 75/20
@@ -281,10 +287,10 @@ describe('createPlayer uses base stats', () => {
     const caster = createPlayer({ race: 'tauren', characterClass: 'druid', combatStyle: 'caster' });
     const bear = createPlayer({ race: 'tauren', characterClass: 'druid', combatStyle: 'bear' });
 
-    // Both add 72 stamina * 10 on top of their form's base hit points, and
-    // both are a TAUREN, so Endurance raises the lot by 5%.
-    expect(caster.health.maximum).toBe(Math.round((1303 + 720) * 1.05)); // 2124
-    expect(bear.health.maximum).toBe(Math.round((2543 + 720) * 1.05)); // 3426
+    // Both add 72 stamina -- 20 * 1 + 52 * 15 = 800 -- on top of their form's
+    // base hit points, and both are a TAUREN, so Endurance raises the lot by 5%.
+    expect(caster.health.maximum).toBe(Math.round((1303 + 800) * 1.05)); // 2208
+    expect(bear.health.maximum).toBe(Math.round((2543 + 800) * 1.05)); // 3510
 
     // 70 strength * 2 on top of the form's base attack power.
     expect(caster.stats.get('attackPower')).toBe(104); // -36 + 140
@@ -314,7 +320,7 @@ describe('createPlayer uses base stats', () => {
         const stats = baseStatsFor(race, characterClass.id);
         expect(player.health.maximum, `${race} ${characterClass.id}`).toBe(
           Math.round(
-            (baseHitPointsFor(race, characterClass.id) + (stats?.stamina ?? 0) * 10) *
+            (baseHitPointsFor(race, characterClass.id) + staminaHealth(stats?.stamina ?? 0)) *
               healthMultiplier(race),
           ),
         );

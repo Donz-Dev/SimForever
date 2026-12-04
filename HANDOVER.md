@@ -107,6 +107,27 @@ figures the owner measured rather than this repository -- see **The baseline is
 the owner's now** below, which also says which rows of the table further down
 are stale.
 
+## Round 97: stamina is 15 health a point above 20, and Lacerate is rank 1
+
+The owner's notes of 2026-12-04.
+
+- **STAMINA** gives 15 health per point above the first 20; the first 20 give 1
+  each. That last part is the owner's ruling, given when asked, and it is
+  Classic's rule. The old conversion had NO threshold at all, so it was 10 a
+  point for every point, which over-credited 180 health on everyone.
+  `hitPointsFromStamina` in `game/character/conversions.ts` is the rule.
+  **A BIGGER POOL IS LESS RAGE PER BLOW TAKEN** (`D x 10 / H`), so a tank's
+  low-priority entries fire later. On the Prot Warrior, Thunder Clap's uptime
+  is now **48.7%**, below the raid's one-shot 50%. That is a question about
+  where Thunder Clap sits in the tank list.
+- **LACERATE IS SPELL 1328617**, by the owner's link: 20 damage over 15 sec (4 a
+  tick), plus 10% weapon damage per stack, 15 rage. It was the spellbook's 75,
+  a higher rank the talent does not grant. The 10% per stack was already right;
+  this answers round 96's Lacerate question.
+- **NOT CHANGED: DEMONS.** `PLACEHOLDER_DEMON_HEALTH_PER_STAMINA` stays 10,
+  because the note says "Classes" and a demon is not one. It is a question for
+  the owner.
+
 ## Round 96: the 2026-11-25 Druid changes, client 1.60.1.71139
 
 Round one. Leave room for a second.
