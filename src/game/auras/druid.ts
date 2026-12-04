@@ -22,6 +22,10 @@ import {
   RAKE_TICK_AP_COEFFICIENT,
   RIP_AP_COEFFICIENT_PER_COMBO_POINT,
 } from '../combat/coefficients';
+import {
+  LACERATE_BLEED_THREAT_MULTIPLIER,
+  LACERATE_WEAPON_THREAT_MULTIPLIER,
+} from '../combat/threat';
 
 /**
  * Druid auras, from the WoW Forever beta client (build 1.60.1.69876).
@@ -615,8 +619,13 @@ export function ripAura(comboPoints: number): AuraDefinition {
 // ---------------------------------------------------------------------------
 
 /**
- * Lacerate: "20 damage over 15 sec plus 10% weapon damage per existing
- * application", stacking -- the talent's own rank 1, spell 1328617.
+ * Lacerate: "20 damage over 15 sec plus 20% weapon damage per existing
+ * application", stacking -- the talent's own rank 1, spell 1328617. The weapon
+ * share was 10% until the owner's 2026-12-04 notes.
+ *
+ * ITS THREAT IS TWO FIGURES, 2.3 on the bleed and 1.5 on the weapon damage, and
+ * one tick carries both -- so the tick passes `threatShares` and the engine
+ * blends them by each half's share of the hit.
  *
  * 20, NOT THE SPELLBOOK'S 75, by the owner's 2026-12-04 ruling: "Lacerate is
  * https://www.wowhead.com/forever/spell=1328617/lacerate". That spell is the
@@ -654,8 +663,8 @@ export const LACERATE: AuraDefinition = {
         'melee-special',
         0,
         /*
-         * 10% OF A WEAPON SWING PER EXISTING APPLICATION, so five stacks put
-         * half a swing into every tick.
+         * 20% OF A WEAPON SWING PER EXISTING APPLICATION, so five stacks put
+         * a whole swing into every tick.
          *
          * THE REASON THIS WAS UNMODELLED HAS EXPIRED. It said a periodic tick
          * "cannot read its own stack count"; `AuraInstance` carries `stacks`
@@ -663,6 +672,7 @@ export const LACERATE: AuraDefinition = {
          * fourth time a reason outlived the thing it described.
          */
         LACERATE_TICK_WEAPON_FRACTION_PER_APPLICATION * aura.stacks,
+        { base: LACERATE_BLEED_THREAT_MULTIPLIER, weapon: LACERATE_WEAPON_THREAT_MULTIPLIER },
       );
     },
   },
@@ -961,6 +971,8 @@ function tick(
    * attack power reaches it through the weapon at `speed / 14`.
    */
   weaponFraction = 0,
+  /** Lacerate's two threat figures, bleed and weapon. See `DamageRequest.threatShares`. */
+  threatShares?: { readonly base: number; readonly weapon: number },
 ): void {
   const source = context.combatant(aura.sourceId);
   const target = context.combatant(aura.targetId);
@@ -990,6 +1002,7 @@ function tick(
       : {}),
     periodic: true,
     critFrom,
+    ...(threatShares ? { threatShares } : {}),
     // A bleed is physical and still ignores armor; a magical tick is not
     // reduced by armor in the first place.
     appliesArmor: false,

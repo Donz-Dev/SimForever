@@ -229,9 +229,9 @@ describe("Oath of Light, with the owner's amounts", () => {
       .filter((e) => (e as { abilityId?: string }).abilityId === abilityId)
       .reduce((n, e) => n + (e as unknown as { amount: number }).amount, 0);
 
-  it('states the figures: 400, 115, 229, five minutes, 8% of base mana', () => {
-    expect(OATH_OF_LIGHT_HEALING).toEqual({ holy_light: 400, flash_of_light: 115, holy_shock: 229 });
-    expect(OATH_OF_LIGHT_DURATION_MS).toBe(seconds(300));
+  it('states the figures: 400, 115, 229 x1.5 (2026-12-04), an hour, 8% of base mana', () => {
+    expect(OATH_OF_LIGHT_HEALING).toEqual({ holy_light: 600, flash_of_light: 172.5, holy_shock: 343.5 });
+    expect(OATH_OF_LIGHT_DURATION_MS).toBe(seconds(3600));
     expect(PALADIN_TALENT_EFFECTS.oath_of_light).toEqual([{ kind: 'grantAbility', abilityId: 'oath_of_light' }]);
   });
 
@@ -249,7 +249,8 @@ describe("Oath of Light, with the owner's amounts", () => {
     castAbility(simulation, paladin, HOLY_LIGHT, other);
     simulation.advanceTo(seconds(10));
     const difference = healed(events, 'sworn', 'holy_light') - healed(events, 'other', 'holy_light');
-    expect(difference).toBeCloseTo(400 * PLACEHOLDER_HOLY_LIGHT_HEAL_COEFFICIENT, 6);
+    // 400 x 1.5 since the 2026-12-04 "benefits increased by about 50%".
+    expect(difference).toBeCloseTo(600 * PLACEHOLDER_HOLY_LIGHT_HEAL_COEFFICIENT, 6);
   });
 
   it('pays only the Paladin who swore it, and moves when sworn again', () => {

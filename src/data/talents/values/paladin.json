@@ -161,7 +161,7 @@
    "name": "Oath of Light",
    "tree": "holy",
    "ranks": 1,
-   "text": "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time.",
+   "text": "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time. Its benefits are increased by about 50%.",
    "values": null,
    "note": "single rank"
   },
@@ -185,7 +185,7 @@
    "name": "Holy Shock",
    "tree": "holy",
    "ranks": 1,
-   "text": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally.",
+   "text": "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally. Its base healing is increased by 20%.",
    "values": null,
    "note": "single rank"
   },
@@ -380,9 +380,9 @@
    "ranks": 3,
    "text": "While Righteous Fury is active, all damage taken is reduced by {0}%.",
    "values": [
-    3,
-    6,
-    9
+    4,
+    8,
+    12
    ]
   },
   "anticipation": {
@@ -412,7 +412,7 @@
    "name": "Holy Shield",
    "tree": "protection",
    "ranks": 1,
-   "text": "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges.",
+   "text": "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges. Its damage is reduced by about 18%.",
    "values": null,
    "note": "single rank"
   },

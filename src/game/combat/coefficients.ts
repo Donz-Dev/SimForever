@@ -830,13 +830,17 @@ export const RAKE_TICK_AP_COEFFICIENT = 0.06875;
 export const SWIPE_AP_COEFFICIENT = 0.03;
 
 /**
- * Lacerate: 10% of WEAPON DAMAGE per existing application, per tick.
+ * Lacerate: 20% of WEAPON DAMAGE per existing application, per tick.
+ *
+ * 20 SINCE THE OWNER'S 2026-12-04 NOTES ("Lacerate weapon damage per stack
+ * increased to 20% (was 10%)"), which the client's spellbook and talent tooltips
+ * both read at 1.60.1.71139. It was 10% off the sheet.
  *
  * The only row on the sheet that is a weapon-damage fraction AND stacking AND
  * per tick at once, which is why it is a number here rather than a note beside
  * the ability: at three stacks each tick carries 30% of a swing.
  */
-export const LACERATE_TICK_WEAPON_FRACTION_PER_APPLICATION = 0.1;
+export const LACERATE_TICK_WEAPON_FRACTION_PER_APPLICATION = 0.2;
 
 /**
  * The rows the sheet marks "weapon damage", which carry no coefficient because

@@ -27,6 +27,7 @@ export {
   armorDamageMultiplier,
   armorReduction,
   critMultiplierWith,
+  blendThreat,
   dealDamage,
   grantGeneratedResource,
   penetratedArmor,

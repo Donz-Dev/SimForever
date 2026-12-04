@@ -368,6 +368,8 @@ export class AuraCollection {
         });
       }
 
+      instance.definition.onCastChargeSpent?.(context, instance);
+
       // `all` drops the aura whatever it held: one cast, every stack.
       if (spends === 'stack' && instance.stacks > 1) {
         instance.stacks -= 1;

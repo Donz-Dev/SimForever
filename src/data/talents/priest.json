@@ -500,7 +500,7 @@
      "tier": 10,
      "requires": "Mind Flay",
      "requiresRanks": 1,
-     "description": "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage."
+     "description": "Each instance of damage of Mind Flay deals 25% more damage than its previous instance of damage."
     },
     {
      "row": 3,
@@ -522,7 +522,7 @@
      "tier": 15,
      "requires": null,
      "requiresRanks": null,
-     "description": "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 30 sec."
+     "description": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect."
     },
     {
      "row": 3,
@@ -533,7 +533,7 @@
      "tier": 15,
      "requires": null,
      "requiresRanks": null,
-     "description": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times."
+     "description": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
     },
     {
      "row": 4,

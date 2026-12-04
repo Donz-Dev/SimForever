@@ -329,8 +329,18 @@ export const SHAMAN_TALENT_EFFECTS: Readonly<Record<string, TalentEffects>> = {
    * spells by 5%." Single rank, so its 5 is hand-filled in the values file.
    */
   call_of_thunder: [
-    { kind: 'abilityCrit', abilityId: 'lightning_bolt' },
-    { kind: 'abilityCrit', abilityId: 'chain_lightning' },
+    { kind: 'abilityCrit', abilityId: 'lightning_bolt', valueIndex: 0 },
+    { kind: 'abilityCrit', abilityId: 'chain_lightning', valueIndex: 0 },
+    /*
+     * "It also reduces their Mana cost by 50%" -- the owner's 2026-12-04 notes,
+     * in the client's tooltip at 1.60.1.71139. Index 1, hand-filled beside the 5.
+     */
+    {
+      kind: 'grantCastModifier',
+      abilityIds: ['lightning_bolt', 'chain_lightning'],
+      property: 'costFraction',
+      valueIndex: 1,
+    },
   ],
 
   elemental_reach: [{ kind: 'unmodelled', scope: 'positioning', reason: 'Range, and nothing here has a position.' }],

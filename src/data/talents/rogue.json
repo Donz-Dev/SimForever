@@ -191,7 +191,7 @@
      "tier": 30,
      "requires": "Venom",
      "requiresRanks": 1,
-     "description": "Instantly attacks with both weapons for 90% weapon damage plus an additional 40 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points."
+     "description": "Instantly attacks with both weapons for 100% weapon damage plus an additional 40 with each weapon. Damage increased by 50% against Poisoned targets. Awards 2 Combo Points."
     }
    ]
   },
@@ -351,7 +351,7 @@
      "tier": 15,
      "requires": null,
      "requiresRanks": null,
-     "description": "Increases the damage of your Sinister Strike and Eviscerate abilities by 15%."
+     "description": "Increases the damage of your Sinister Strike and Eviscerate abilities by 30%."
     },
     {
      "row": 4,
@@ -588,7 +588,7 @@
      "tier": 20,
      "requires": "Serrated Blades",
      "requiresRanks": 3,
-     "description": "An instant strike that deals 100% weapon damage (145% if a Dagger is equipped) and causes the target to take 15% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points."
+     "description": "An instant strike that deals 145% weapon damage (210% if a Dagger is equipped) and causes the target to take 40% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Points."
     },
     {
      "row": 5,
@@ -599,7 +599,7 @@
      "tier": 25,
      "requires": null,
      "requiresRanks": null,
-     "description": "Grants your Shank ability a 100% chance to add 2 Combo Points to the target."
+     "description": "Grants your Shank ability a 100% chance to add 2 Combo Points to the target. When it triggers, it also reduces the cost of your next finishing move by 10 Energy."
     },
     {
      "row": 6,
@@ -610,7 +610,7 @@
      "tier": 30,
      "requires": "Preparation",
      "requiresRanks": 1,
-     "description": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (169.95 + 4.12% of attack power) damage cap\n2 points: 24% stored, (275.01 + 8.24% of attack power) damage cap\n3 points: 36% stored, (380.07 + 12.36% of attack power) damage cap\n4 points: 48% stored, (485.13 + 16.48% of attack power) damage cap\n5 points: 60% stored, (590.19 + 20.6% of attack power) damage cap"
+     "description": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (169.95 + 4.12% of attack power) damage cap\n2 points: 24% stored, (275.01 + 8.24% of attack power) damage cap\n3 points: 36% stored, (380.07 + 12.36% of attack power) damage cap\n4 points: 48% stored, (485.13 + 16.48% of attack power) damage cap\n5 points: 60% stored, (590.19 + 20.6% of attack power) damage cap\n\nIts cap on stored damage is increased by 50%."
     }
    ]
   }

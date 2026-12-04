@@ -25,6 +25,7 @@ import {
   TEMPLARS_BULWARK_COOLDOWN_MS,
   TEMPLARS_BULWARK_FORBEARANCE_MS,
   activeSeal,
+  FURY_DAMAGE_MULTIPLIER,
   consecrationGround,
   righteousFury,
 } from '../auras/paladin';
@@ -219,6 +220,11 @@ export const JUDGEMENT_COEFFICIENT_BY_SEAL: Readonly<Record<string, number>> = {
   seal_of_righteousness: JUDGEMENT_OF_RIGHTEOUSNESS_SP_COEFFICIENT,
 };
 
+/** What a seal's judgement is scaled by: Fury's 0.82, and 1 for the rest. */
+function judgementScale(seal: string): number {
+  return seal === 'seal_of_fury' ? FURY_DAMAGE_MULTIPLIER : 1;
+}
+
 export const JUDGEMENT: Ability = {
   id: 'judgement',
   name: 'Judgement',
@@ -268,11 +274,13 @@ export const JUDGEMENT: Ability = {
       abilityId: ability.id,
       abilityName: ability.name,
       school: HOLY,
-      // The flat judgement damage, which the coefficient is added TO.
-      baseAmount: amount,
+      // The flat judgement damage, which the coefficient is added TO -- both
+      // cut by about 18% for Fury's (`FURY_DAMAGE_MULTIPLIER`, 2026-12-04).
+      baseAmount: amount * judgementScale(seal),
       // ...and the coefficient of the SAME seal, from the same lookup.
       powerCoefficient:
-        JUDGEMENT_COEFFICIENT_BY_SEAL[seal] ?? JUDGEMENT_OF_RIGHTEOUSNESS_SP_COEFFICIENT,
+        (JUDGEMENT_COEFFICIENT_BY_SEAL[seal] ?? JUDGEMENT_OF_RIGHTEOUSNESS_SP_COEFFICIENT) *
+        judgementScale(seal),
       attackTable: ability.attackTable,
     });
   },
@@ -578,7 +586,13 @@ function lightsVigilPartyHeal(simulation: SimulationContext, caster: Combatant, 
 }
 
 /** Holy Shock's heal: "307 to 333 healing to an ally". */
-export const HOLY_SHOCK_HEAL = midpoint(307, 333);
+/*
+ * "ITS BASE HEALING IS INCREASED BY 20%", the owner's 2026-12-04 notes and the
+ * client at 1.60.1.71139, which still prints 307 to 333 beside the sentence. The
+ * base, not the spell power share.
+ */
+export const HOLY_SHOCK_HEAL_MULTIPLIER = 1.2;
+export const HOLY_SHOCK_HEAL = midpoint(307, 333) * HOLY_SHOCK_HEAL_MULTIPLIER;
 
 /**
  * A Paladin heal, and the two Holy talents that ride on its crit.

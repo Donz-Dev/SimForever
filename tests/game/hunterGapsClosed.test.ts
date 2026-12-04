@@ -528,21 +528,21 @@ describe('the hawk: two of them, each on its own clock', () => {
     });
 
   it('opens for the full figure and strikes for a quarter of it', () => {
-    expect(HAWK_DAMAGE_PER_STRIKE).toBe(108);
-    expect(HAWK_RANGED_ATTACK_POWER_COEFFICIENT).toBe(0.05);
+    expect(HAWK_DAMAGE_PER_STRIKE).toBe(82);
+    expect(HAWK_RANGED_ATTACK_POWER_COEFFICIENT).toBe(0.04);
     expect(toSeconds(HAWK_STRIKE_INTERVAL_MS)).toBe(2);
     expect(toSeconds(HAWK_DURATION_MS)).toBe(18);
     expect(HAWK_TICK_DIVISOR).toBe(4);
     expect(HAWK_MAX_ACTIVE).toBe(2);
 
-    // 108 + 5% of ranged attack power on the dive...
-    expect(hawkStrikeDamage(1000)).toBeCloseTo(108 + 50, 6);
-    expect(hawkStrikeDamage(0)).toBe(108);
+    // 82 + 4% of ranged attack power on the dive (2026-12-04; was 108 and 5%)...
+    expect(hawkStrikeDamage(1000)).toBeCloseTo(82 + 40, 6);
+    expect(hawkStrikeDamage(0)).toBe(82);
     // ...and a quarter of that on every strike after it, 80% harder since the
     // owner's 2026-11-11 note -- the strikes are the hawk's melee, the dive is not.
     expect(HAWK_ASSAULT_DAMAGE_MULTIPLIER).toBe(1.8);
-    expect(hawkTickDamage(1000)).toBeCloseTo(((108 + 50) / 4) * 1.8, 6);
-    expect(hawkTickDamage(0)).toBeCloseTo(27 * 1.8, 6);
+    expect(hawkTickDamage(1000)).toBeCloseTo(((82 + 40) / 4) * 1.8, 6);
+    expect(hawkTickDamage(0)).toBeCloseTo((82 / 4) * 1.8, 6);
 
     /*
      * TEN HITS, AND THIS ONE IS DERIVED RATHER THAN STATED. The owner gave a
@@ -608,10 +608,10 @@ describe('the hawk: two of them, each on its own clock', () => {
       return damageBy(events, actor.id).get('Hawk')!.total;
     });
 
-    expect(totals[0]).toBeCloseTo(108 * HAWK_TOTAL_AS_MULTIPLE_OF_OPENER, 6);
-    expect(totals[1]).toBeCloseTo((108 + 50) * HAWK_TOTAL_AS_MULTIPLE_OF_OPENER, 6);
-    // The coefficient is worth 50 on the dive and 12.5 x 1.8 on each of nine strikes.
-    expect(totals[1] - totals[0]).toBeCloseTo(50 * 5.05, 6);
+    expect(totals[0]).toBeCloseTo(82 * HAWK_TOTAL_AS_MULTIPLE_OF_OPENER, 6);
+    expect(totals[1]).toBeCloseTo((82 + 40) * HAWK_TOTAL_AS_MULTIPLE_OF_OPENER, 6);
+    // The coefficient is worth 40 on the dive and 10 x 1.8 on each of nine strikes.
+    expect(totals[1] - totals[0]).toBeCloseTo(40 * 5.05, 6);
   });
 
   it('gives the second hawk its OWN clock, which is the point of the rewrite', () => {

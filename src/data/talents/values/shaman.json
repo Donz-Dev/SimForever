@@ -165,11 +165,14 @@
    "name": "Call of Thunder",
    "tree": "elemental",
    "ranks": 1,
-   "text": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%.",
+   "text": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by {0}%. It also reduces their Mana cost by {1}%.",
    "values": [
-    5
+    [
+     5,
+     50
+    ]
    ],
-   "note": "single rank; the value filled in by hand per this directory README -- a single-rank talent has no variable the importer can identify from its own text"
+   "note": "single rank; both values filled in by hand per this directory README -- the 5 since 1.60.1.70755, the 50 since the 2026-12-04 notes and the 1.60.1.71139 tooltip"
   },
   "lightning_overload": {
    "name": "Lightning Overload",
@@ -267,9 +270,9 @@
    "ranks": 3,
    "text": "Increases your Attack Power by an amount equal to {0}% of your Intellect.",
    "values": [
-    50,
-    100,
-    150
+    33,
+    66,
+    100
    ]
   },
   "improved_lightning_shield": {
@@ -372,7 +375,7 @@
    "name": "Stormstrike",
    "tree": "enhancement",
    "ranks": 1,
-   "text": "Instantly strike for 150% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec.",
+   "text": "Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec.",
    "values": null,
    "note": "single rank"
   },
@@ -428,32 +431,47 @@
    "name": "Maelstrom Weapon",
    "tree": "enhancement",
    "ranks": 5,
-   "text": "When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by {0}%. Stacks up to {1} times. Lasts {2} sec.",
+   "text": "When you deal damage with a melee attack, you have a chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by {0}%. Stacks up to {1} times. Lasts {2} sec. Activates about {3} times per minute. It also increases your spell hit chance by {4}% and that spell’s damage by {5}% per stack.",
    "values": [
     [
-     4,
+     20,
      5,
-     30
-    ],
-    [
-     8,
-     5,
-     30
-    ],
-    [
-     12,
-     5,
-     30
-    ],
-    [
-     16,
-     5,
-     30
+     30,
+     6,
+     1,
+     3
     ],
     [
      20,
      5,
-     30
+     30,
+     7,
+     3,
+     6
+    ],
+    [
+     20,
+     5,
+     30,
+     8,
+     5,
+     9
+    ],
+    [
+     20,
+     5,
+     30,
+     9,
+     7,
+     12
+    ],
+    [
+     20,
+     5,
+     30,
+     10,
+     9,
+     15
     ]
    ]
   },

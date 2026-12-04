@@ -186,6 +186,17 @@ export const RUPTURE_BY_COMBO_POINT: readonly { damage: number; durationMs: numb
  * figure). A bleed like Rupture: physical, ignores armor, and every tick can
  * crit at the melee special crit chance, a Forever rule for every DoT.
  */
+/*
+ * ----------------------------------------------------------------------------
+ * THE 2026-12-04 ROGUE NUMBERS, the owner's notes, which the client states at
+ * 1.60.1.71139 as a sentence appended to an unchanged tooltip -- "Its damage is
+ * increased by 11%". So each is a multiplier on the WHOLE hit, flat damage and
+ * attack power share alike, and the tooltip's own figures stay as they were.
+ * ----------------------------------------------------------------------------
+ */
+export const GARROTE_DAMAGE_MULTIPLIER = 1.18;
+export const RUPTURE_DAMAGE_MULTIPLIER = 1.18;
+export const DEADLY_POISON_DAMAGE_MULTIPLIER = 1.35;
 export const GARROTE_TICK_DAMAGE = 92;
 export const GARROTE_TICK_INTERVAL_MS = seconds(3);
 export const GARROTE_DURATION_MS = seconds(18);
@@ -224,8 +235,8 @@ export const GARROTE: AuraDefinition = {
         abilityId: aura.id,
         abilityName: aura.name,
         school: 'physical',
-        baseAmount: GARROTE_TICK_DAMAGE,
-        powerCoefficient: GARROTE_TICK_AP_COEFFICIENT,
+        baseAmount: GARROTE_TICK_DAMAGE * GARROTE_DAMAGE_MULTIPLIER,
+        powerCoefficient: GARROTE_TICK_AP_COEFFICIENT * GARROTE_DAMAGE_MULTIPLIER,
         periodic: true,
         critFrom: 'melee-special',
         appliesArmor: false,
@@ -241,8 +252,8 @@ export const GARROTE: AuraDefinition = {
 export function ruptureAura(comboPoints: number, extraDurationMs = 0): AuraDefinition {
   const entry = RUPTURE_BY_COMBO_POINT[clampIndex(comboPoints)];
   const ticks = entry.durationMs / RUPTURE_TICK_INTERVAL_MS;
-  const perTick = entry.damage / ticks;
-  const tickCoefficient = ruptureTickApCoefficient(clamp(comboPoints));
+  const perTick = (entry.damage / ticks) * RUPTURE_DAMAGE_MULTIPLIER;
+  const tickCoefficient = ruptureTickApCoefficient(clamp(comboPoints)) * RUPTURE_DAMAGE_MULTIPLIER;
 
   return {
     id: 'rupture',
@@ -462,7 +473,8 @@ export const GHOSTLY_STRIKE_DODGE_AURA: AuraDefinition = {
  * the two readings are identical today.
  * ----------------------------------------------------------------------------
  */
-export const HEMORRHAGE_RUPTURE_BONUS = 15;
+// 40 since the owner's 2026-12-04 notes (was 15).
+export const HEMORRHAGE_RUPTURE_BONUS = 40;
 export const HEMORRHAGE_DURATION_MS = seconds(15);
 
 export const HEMORRHAGE_DEBUFF: AuraDefinition = {
@@ -556,6 +568,43 @@ export const DEATH_MARK_BLEED_IDS: ReadonlySet<string> = new Set(['garrote', 'ru
 export const DEATH_MARK_CAP_BY_COMBO_POINT: readonly number[] = [401, 646, 891, 1136, 1381];
 /** The cap's attack power part: 4% per point. */
 export const DEATH_MARK_CAP_AP_PER_POINT = 0.04;
+/*
+ * "ITS CAP ON STORED DAMAGE IS INCREASED BY 50%", the owner's 2026-12-04 notes
+ * and the client at 1.60.1.71139 beside unchanged figures -- so the whole cap,
+ * flat and attack power parts alike.
+ */
+export const DEATH_MARK_CAP_MULTIPLIER = 1.5;
+
+/*
+ * BOOT KNIFE'S DISCOUNT (2026-12-04): "When it triggers, it also reduces the
+ * cost of your next finishing move by 10 Energy." A one-charge cast modifier,
+ * Poised's shape, held until a finisher spends it -- no duration is stated.
+ *
+ * THE FINISHERS ARE NAMED, because nothing on an `Ability` says it spends combo
+ * points. A new finisher has to join this list.
+ */
+export const BOOT_KNIFE_AURA_ID = 'boot_knife';
+export const ROGUE_FINISHER_IDS: readonly string[] = [
+  'eviscerate',
+  'rupture',
+  'slice_and_dice',
+  'expose_armor',
+  'death_mark',
+];
+
+export function bootKnifeAura(energy: number): AuraDefinition {
+  return {
+    id: BOOT_KNIFE_AURA_ID,
+    name: 'Boot Knife',
+    durationMs: 0,
+    castModifier: {
+      abilityIds: ROGUE_FINISHER_IDS,
+      requiresResource: 'energy',
+      costReduction: energy,
+      consumedByCast: 'all',
+    },
+  };
+}
 
 export interface DeathMarkState {
   /** Damage stored so far, before the cap. */
@@ -692,10 +741,12 @@ export const DEADLY_POISON_TICKS =
  * this project keeps meeting from the other direction.
  * ============================================================================
  */
-export const MUTILATE_POISONED_BONUS = 0.2;
+// 50% since the owner's 2026-12-04 notes (was 20%), as the client reads.
+export const MUTILATE_POISONED_BONUS = 0.5;
 
 export function deadlyPoisonAura(damageMultiplier = 1): AuraDefinition {
-  const perStackPerTick = (DEADLY_POISON_DAMAGE_PER_STACK / DEADLY_POISON_TICKS) * damageMultiplier;
+  const perStackPerTick =
+    (DEADLY_POISON_DAMAGE_PER_STACK / DEADLY_POISON_TICKS) * damageMultiplier * DEADLY_POISON_DAMAGE_MULTIPLIER;
 
   return {
     id: 'deadly_poison',
@@ -742,7 +793,7 @@ export function deadlyPoisonAura(damageMultiplier = 1): AuraDefinition {
            * attack power". 115 is the five-stack figure and the 0.45% is
            * stated beside it once.
            */
-          powerCoefficient: DEADLY_POISON_TICK_AP_COEFFICIENT,
+          powerCoefficient: DEADLY_POISON_TICK_AP_COEFFICIENT * DEADLY_POISON_DAMAGE_MULTIPLIER,
           periodic: true,
           /*
            * MELEE CRIT, because a melee strike applied it. That is the
@@ -812,6 +863,7 @@ export const VENOM: AuraDefinition = {
  * ----------------------------------------------------------------------------
  */
 export const CATALOG_AURAS: readonly AuraDefinition[] = [
+  bootKnifeAura(10),
   // Poised (1.60.1.70755), a Rogue and Druid passive declared in `poised.ts`.
   poisedAura(),
   /*

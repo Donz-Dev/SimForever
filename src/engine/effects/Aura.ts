@@ -887,6 +887,16 @@ export interface AuraDefinition {
    * the character can actually afford, and would do it silently.
    */
   readonly castModifier?: CastModifier;
+  /**
+   * Runs when a cast spends this aura's `castModifier` charge, BEFORE the charge
+   * goes -- so the stack count it reads is what the cast paid with.
+   *
+   * Maelstrom Weapon is why (2026-12-04): "that spell's damage by {5}% per
+   * stack". The charge is spent when the bolt STARTS casting and the damage
+   * lands when it ends, so the stacks have to be read here and carried to the
+   * damage by something else.
+   */
+  readonly onCastChargeSpent?: (context: SimulationContext, aura: AuraInstance) => void;
   readonly onApply?: (context: SimulationContext, aura: AuraInstance) => void;
   readonly onExpire?: (context: SimulationContext, aura: AuraInstance) => void;
 }

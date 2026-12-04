@@ -160,7 +160,7 @@ describe('the rule, on scaleByPower alone', () => {
   });
 });
 
-describe('the five abilities a change to this formula would move', () => {
+describe('the abilities a change to this formula would move', () => {
   /*
    * THE ONLY FIVE, pinned by VALUE so the list cannot silently grow or shrink.
    * Any ability whose fraction is 1 is immune to this question entirely, so
@@ -169,8 +169,12 @@ describe('the five abilities a change to this formula would move', () => {
    * Ambush) and Venom (Mutilate).
    */
   it('states each fraction, and that it is not 1', () => {
-    // 90% since 1.60.1.70755 (was 75%).
-    expect(MUTILATE_WEAPON_FRACTION).toBe(0.9);
+    /*
+     * MUTILATE LEFT THE LIST ON 2026-12-04: 100% weapon damage, so the two
+     * readings are the same arithmetic for it now. FOUR, and none of them below
+     * 1 -- the end-to-end test keeps that direction pinned with a probe.
+     */
+    expect(MUTILATE_WEAPON_FRACTION).toBe(1);
     expect(CLAW_WEAPON_FRACTION).toBe(1.4); // 1.60.1.70755, was 1.1
     expect(BACKSTAB_WEAPON_FRACTION).toBe(1.5);
     expect(SHRED_WEAPON_FRACTION).toBe(2); // 1.60.1.70755, was 1.55
@@ -213,19 +217,21 @@ describe('end to end, through the real pipeline', () => {
     ).amount;
   };
 
-  it('resolves Mutilate’s shape with the 50 outside the 75%', () => {
+  it('resolves the old Mutilate shape with the flat amount outside a 75%', () => {
+    /*
+     * A PROBE AT 0.75, which was Mutilate's own fraction until 1.60.1.70755. No
+     * ability is below 1 any more, and this is the direction where the two
+     * readings swap sides, so it stays pinned without one.
+     */
+    const fraction = 0.75;
     const weapon = dagger(111.5);
-    // (111.5 + 1.7/14 x 1000) x 0.75 + 50 = 226.0446...
-    expect(landed(MUTILATE_BASE_DAMAGE, MUTILATE_WEAPON_FRACTION, weapon, 'mainHand')).toBeCloseTo(
-      byHand(111.5, 1000, MUTILATE_BASE_DAMAGE, MUTILATE_WEAPON_FRACTION, 1),
+    expect(landed(MUTILATE_BASE_DAMAGE, fraction, weapon, 'mainHand')).toBeCloseTo(
+      byHand(111.5, 1000, MUTILATE_BASE_DAMAGE, fraction, 1),
       6,
     );
     // Strictly ABOVE the reading this reverts, because 0.75 is below 1.
-    const insideReading =
-      (111.5 + (1.7 / 14) * 1000 + MUTILATE_BASE_DAMAGE) * MUTILATE_WEAPON_FRACTION;
-    expect(
-      landed(MUTILATE_BASE_DAMAGE, MUTILATE_WEAPON_FRACTION, weapon, 'mainHand'),
-    ).toBeGreaterThan(insideReading);
+    const insideReading = (111.5 + (1.7 / 14) * 1000 + MUTILATE_BASE_DAMAGE) * fraction;
+    expect(landed(MUTILATE_BASE_DAMAGE, fraction, weapon, 'mainHand')).toBeGreaterThan(insideReading);
   });
 
   it('resolves Backstab’s shape, where the direction is the other way', () => {

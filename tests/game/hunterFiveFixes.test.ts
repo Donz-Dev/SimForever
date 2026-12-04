@@ -65,7 +65,7 @@ describe('Lone Wolf grants the 20% it is named for', () => {
      * ------------------------------------------------------------------------
      */
     expect(TALENT_AURAS.lone_wolf).toBe(LONE_WOLF);
-    expect(LONE_WOLF_DAMAGE).toBe(1.2);
+    expect(LONE_WOLF_DAMAGE).toBe(1.15);
   });
 
   it('reaches both Lone Wolf profiles and neither other Hunter', () => {

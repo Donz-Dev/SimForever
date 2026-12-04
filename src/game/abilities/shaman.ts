@@ -22,6 +22,7 @@ import {
   RIPTIDE_HOT,
   WATER_SHIELD,
   WATER_SHIELD_MANA_FRACTION,
+  MAELSTROM_POWER_AURA_ID,
 } from '../auras/shaman';
 import {
   CHAIN_LIGHTNING_SP_COEFFICIENT,
@@ -155,6 +156,8 @@ export const LIGHTNING_BOLT: Ability = {
       powerCoefficient: LIGHTNING_BOLT_COEFFICIENT,
       attackTable: ability.attackTable,
     });
+    // Maelstrom Weapon's hit and damage were for THIS bolt (2026-12-04).
+    caster.auras.remove(simulation, MAELSTROM_POWER_AURA_ID);
   },
   /*
    * ITS `unmodelled` CAVEAT IS GONE, AND THE TALENT IT BELONGED TO IS WHY.
@@ -521,7 +524,13 @@ export const FIRE_NOVA: Ability = {
  * weapon, so `isWeaponUse` counts it and Windfury Weapon can proc from it --
  * the ruleset owner's rule, applied rather than re-derived.
  */
-export const STORMSTRIKE_WEAPON_FRACTION = 1.5;
+/*
+ * 100% AT 1.60.1.71139, WHERE IT WAS 150%: "Instantly strike for 100% weapon
+ * damage". In NO patch note -- the client changed it silently, and it is applied
+ * from the client, as Thick Hide's surplus defense was in round 96. A question
+ * for the owner in HANDOVER.
+ */
+export const STORMSTRIKE_WEAPON_FRACTION = 1.0;
 
 export const STORMSTRIKE: Ability = {
   id: 'stormstrike',
@@ -721,7 +730,8 @@ export const SEARING_TOTEM: Ability = {
  * nobody granted.
  * ==============================================================================
  */
-export const LIGHTNING_MASTERY_COOLDOWN_MS = seconds(180);
+// 2 min since the owner's 2026-12-04 notes (was 3), as the client reads at 1.60.1.71139.
+export const LIGHTNING_MASTERY_COOLDOWN_MS = seconds(120);
 
 /*
  * RENAMED LIGHTNING MASTERY AT 1.60.1.70755, AND IT LOST LAVA BURST WITH THE

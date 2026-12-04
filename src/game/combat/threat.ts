@@ -102,15 +102,24 @@ export const DEMORALIZING_ROAR_FLAT_THREAT = 42 + 0.8 * (60 - 52);
 export const FAERIE_FIRE_THREAT_PER_LEVEL = 2;
 
 /*
- * THE BEAR'S FOUR, FROM mythicsim-forever-engine AND UNVERIFIED. Forever's
- * client rows state no threat bonus on any of them and wowsims/forever leaves
- * them at x1; the tooltips say "a high amount of threat". The owner chose these
- * until somebody measures them.
+ * THE BEAR'S ABILITIES. Three are STATED now, by the owner's 2026-12-04 notes
+ * and the client's own tooltips at 1.60.1.71139: "Its threat multiplier is now
+ * 1.2 (was 1.75)" on Maul, "1.5 on its weapon damage and 2.3 on its bleed (both
+ * were 3.33)" on Lacerate, and "2.1 (was 3)" on Primal Bite.
+ *
+ * PRIMAL BITE'S "WAS 3" IS NOT WHAT THIS FILE CARRIED, which was 1.5 from
+ * mythicsim. The prescription is applied and the history recorded, as Shadow
+ * Word: Death's "(was 12)" was.
+ *
+ * SWIPE IS STILL mythicsim's and unverified, under its `PLACEHOLDER_` name.
  */
-export const PLACEHOLDER_MAUL_THREAT_MULTIPLIER = 1.75;
+export const MAUL_THREAT_MULTIPLIER = 1.2;
 export const PLACEHOLDER_SWIPE_THREAT_MULTIPLIER = 2;
-export const PLACEHOLDER_LACERATE_THREAT_MULTIPLIER = 3.33;
-export const PLACEHOLDER_PRIMAL_BITE_THREAT_MULTIPLIER = 1.5;
+/** Lacerate's bleed -- the flat part of each tick. */
+export const LACERATE_BLEED_THREAT_MULTIPLIER = 2.3;
+/** Lacerate's weapon damage -- the per-stack weapon share of each tick. */
+export const LACERATE_WEAPON_THREAT_MULTIPLIER = 1.5;
+export const PRIMAL_BITE_THREAT_MULTIPLIER = 2.1;
 
 /*
  * CLASSIC'S x2, BORROWED BY THE OWNER'S CHOICE. Each tooltip says "a high
@@ -129,10 +138,12 @@ const ABILITY_THREAT: Readonly<Record<string, AbilityThreat>> = {
   heroic_strike: { flat: HEROIC_STRIKE_FLAT_THREAT },
   cleave: { flat: CLEAVE_FLAT_THREAT },
   revenge: { multiplier: REVENGE_THREAT_MULTIPLIER },
-  maul: { multiplier: PLACEHOLDER_MAUL_THREAT_MULTIPLIER },
+  maul: { multiplier: MAUL_THREAT_MULTIPLIER },
   swipe: { multiplier: PLACEHOLDER_SWIPE_THREAT_MULTIPLIER },
-  lacerate: { multiplier: PLACEHOLDER_LACERATE_THREAT_MULTIPLIER },
-  mangle: { multiplier: PLACEHOLDER_PRIMAL_BITE_THREAT_MULTIPLIER },
+  // The bleed's figure; every tick overrides it with the blend of the two
+  // (`DamageRequest.threatShares`), so this is what a tick with no weapon reads.
+  lacerate: { multiplier: LACERATE_BLEED_THREAT_MULTIPLIER },
+  mangle: { multiplier: PRIMAL_BITE_THREAT_MULTIPLIER },
   searing_pain: { multiplier: PLACEHOLDER_SEARING_PAIN_THREAT_MULTIPLIER },
   mind_blast: { multiplier: PLACEHOLDER_MIND_BLAST_THREAT_MULTIPLIER },
   earth_shock: { multiplier: PLACEHOLDER_EARTH_SHOCK_THREAT_MULTIPLIER },

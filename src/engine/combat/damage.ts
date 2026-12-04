@@ -392,6 +392,17 @@ export interface DamageRequest {
    * Lightning Overload's duplicate Chain Lightning, "no mana or threat".
    */
   readonly noThreat?: boolean;
+  /**
+   * Separate threat multipliers for the request's flat BASE and its WEAPON
+   * share, replacing the ability's own multiplier for this hit.
+   *
+   * Lacerate is why (the owner's 2026-12-04 notes): "1.5 on its weapon damage
+   * and 2.3 on its bleed", and one tick carries both. The two are blended by
+   * their share of the PRE-MODIFIER damage, which is exact because every later
+   * step -- crit, a damage multiplier, armor (which a bleed skips) -- scales the
+   * whole hit. Carried onto the event as one figure, `threatMultiplier`.
+   */
+  readonly threatShares?: { readonly base: number; readonly weapon: number };
 }
 
 /** The fully resolved outcome of a damage request. */
@@ -1252,6 +1263,17 @@ function rollPeriodicCrit(
   return { outcome: 'hit', avoided: false, damageMultiplier: 1, rolls: [roll], critChance };
 }
 
+/** The `threatShares` blend, weighted by each half's pre-modifier damage. */
+export function blendThreat(
+  shares: { readonly base: number; readonly weapon: number },
+  base: number,
+  weapon: number,
+): number {
+  const total = base + weapon;
+  if (total <= 0) return shares.base;
+  return (base * shares.base + weapon * shares.weapon) / total;
+}
+
 /** Draw the weapon's damage variance and resolve its contribution. */
 function rollWeaponDamage(
   request: DamageRequest,
@@ -1711,6 +1733,9 @@ export function dealDamage(
     critChance: attack.critChance,
     // Only when set, so a log with none is unchanged.
     ...(request.noThreat ? { noThreat: true } : {}),
+    ...(request.threatShares
+      ? { threatMultiplier: blendThreat(request.threatShares, request.baseAmount, weaponDamage) }
+      : {}),
   });
 
   /*

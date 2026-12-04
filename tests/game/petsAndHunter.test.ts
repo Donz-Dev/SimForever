@@ -624,14 +624,14 @@ const BLOOD_FURY_POWER_FRACTION = 0.1;
 describe("Hunter's Mark", () => {
   it('grants the ranged attack power the spellbook states', () => {
     /*
-     * 143 since 1.60.1.70755, foreverchanges.pro's max-rank figure (it read
+     * 90 since the owner's 2026-12-04 notes; 143 since 1.60.1.70755 (it read
      * 71; the notes fix rank 4 giving less than rank 3). Modelled as a buff on
      * the HUNTER though it is really a debuff on the target -- with one attacker the two are the
      * same number, and a stat modifier applies to whoever holds it.
      */
-    expect(HUNTERS_MARK_RANGED_ATTACK_POWER).toBe(143);
+    expect(HUNTERS_MARK_RANGED_ATTACK_POWER).toBe(90);
     expect(HUNTERS_MARK.statModifiers).toEqual([
-      { stat: 'rangedAttackPower', operation: 'flat', value: 143 },
+      { stat: 'rangedAttackPower', operation: 'flat', value: 90 },
     ]);
 
     /*
@@ -836,7 +836,7 @@ describe('the Hunter, whose numbers are Forever numbers', () => {
      * diff, pasted by the owner, gives Arcane Shot 280, Aimed Shot 350 and
      * Serpent Sting 675 at max rank -- each "instead of" the capture's figure.
      */
-    expect(ARCANE_SHOT_DAMAGE).toBe(280);
+    expect(ARCANE_SHOT_DAMAGE).toBe(196);
     expect(ARCANE_SHOT_DAMAGE).not.toBe(217);
 
     expect(AIMED_SHOT_BONUS).toBe(350);

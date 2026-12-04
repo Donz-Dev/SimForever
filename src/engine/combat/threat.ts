@@ -175,7 +175,7 @@ export class ThreatTracker implements TelemetrySink {
     if (!source) return;
     const own = event.abilityId ? this.rules.ability?.(event.abilityId, source) : undefined;
     const flat = event.periodic ? 0 : (own?.flat ?? 0);
-    const base = event.amount * (own?.multiplier ?? 1) + flat;
+    const base = event.amount * (event.threatMultiplier ?? own?.multiplier ?? 1) + flat;
     if (base === 0) return;
     const multiplier = threatMultiplierFor(source, {
       kind: 'damage',

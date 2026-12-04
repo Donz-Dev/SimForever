@@ -166,7 +166,7 @@ describe('the three talents that were written off against blocks', () => {
      * talent tooltip says 110 and the two do not disagree: a talent tooltip
      * shows rank 1 of the ability it grants.
      */
-    expect(HOLY_SHIELD_DAMAGE).toBe(221);
+    expect(HOLY_SHIELD_DAMAGE).toBeCloseTo(221 * 0.82, 10);
     expect(HOLY_SHIELD_CHARGES).toBe(4);
   });
 
@@ -1212,7 +1212,7 @@ describe("Seal of Fury's shield", () => {
   });
 
   it('is worth half the seal’s own Holy damage', () => {
-    expect(SEAL_OF_FURY_ABSORB_FRACTION).toBe(0.5);
+    expect(SEAL_OF_FURY_ABSORB_FRACTION).toBe(1);
   });
 
   it('returns no mana when fully absorbed, since Improved Seal of Fury is gone', () => {

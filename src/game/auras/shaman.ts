@@ -653,13 +653,63 @@ export function elementalDevastationAura(critPercent: number): AuraDefinition {
 export const MAELSTROM_WEAPON_MAX_STACKS = 5;
 export const MAELSTROM_WEAPON_DURATION_MS = seconds(30);
 
-export function maelstromWeaponAura(reductionPercentPerStack: number): AuraDefinition {
+/*
+ * ----------------------------------------------------------------------------
+ * MAELSTROM WEAPON'S TWO NEW CLAUSES, the owner's 2026-12-04 notes and the
+ * client's row at 1.60.1.71139: "It also increases your spell hit chance by {4}%
+ * and that spell's damage by {5}% per stack" -- 1/3/5/7/9 and 3/6/9/12/15.
+ *
+ * BOTH BELONG TO THE LIGHTNING BOLT THAT SPENDS THE STACKS ("that spell"), and
+ * the stacks are spent when the bolt STARTS casting. So spending them applies a
+ * second aura, `maelstromPowerAura`, carrying the bolt's modifier sized at the
+ * stacks spent, and the bolt's own `onCast` removes it after its damage.
+ *
+ * THE HIT IS READ AS FLAT AND THE DAMAGE AS PER STACK, which is where the
+ * sentence puts "per stack". A flagged reading: hit per stack would be 45% at
+ * five stacks of rank 5, far past the 17% a spell can miss.
+ *
+ * THE DAMAGE STACKS ADDITIVELY, 15% x 5 = +75% at rank 5, for the same reason a
+ * talent's "N% per stack" is a sum elsewhere here.
+ * ----------------------------------------------------------------------------
+ */
+export const MAELSTROM_POWER_AURA_ID = 'maelstrom_power';
+
+export function maelstromPowerAura(hitPercent: number, damagePercent: number): AuraDefinition {
+  return {
+    id: MAELSTROM_POWER_AURA_ID,
+    name: 'Maelstrom Weapon (Lightning Bolt)',
+    // Until the bolt that paid for it lands.
+    durationMs: 0,
+    abilityModifiers: {
+      lightning_bolt: { hitBonus: hitPercent, damageMultiplier: 1 + damagePercent / 100 },
+    },
+  };
+}
+
+export function maelstromWeaponAura(
+  reductionPercentPerStack: number,
+  hitPercent = 0,
+  damagePercentPerStack = 0,
+): AuraDefinition {
   return {
     id: 'maelstrom_weapon',
     name: 'Maelstrom Weapon',
     durationMs: MAELSTROM_WEAPON_DURATION_MS,
     maxStacks: MAELSTROM_WEAPON_MAX_STACKS,
     refreshBehaviour: 'reset',
+    ...(hitPercent > 0 || damagePercentPerStack > 0
+      ? {
+          onCastChargeSpent: (context, aura) => {
+            const carrier = context.combatant(aura.targetId);
+            if (!carrier) return;
+            context.applyAura(
+              carrier,
+              maelstromPowerAura(hitPercent, damagePercentPerStack * aura.stacks),
+              carrier.id,
+            );
+          },
+        }
+      : {}),
     castModifier: {
       abilityIds: ['lightning_bolt'],
       castTimeFraction: reductionPercentPerStack / 100,
@@ -749,6 +799,7 @@ export const CATALOG_AURAS: readonly AuraDefinition[] = [
    * FOR, which is why the audit asks the modules rather than the catalogue.
    */
   maelstromWeaponAura(0),
+  maelstromPowerAura(0, 0),
   elementalDevastationAura(0),
   rockbiterWeaponImbue(0),
 ];

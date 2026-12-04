@@ -610,8 +610,8 @@
    "ranks": 2,
    "text": "Each instance of damage of Mind Flay deals {0}% more damage than its previous instance of damage.",
    "values": [
-    10,
-    20
+    18,
+    25
    ]
   },
   "dark_inspiration": {
@@ -646,7 +646,7 @@
    "name": "Vampiric Embrace",
    "tree": "shadow",
    "ranks": 1,
-   "text": "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 30 sec.",
+   "text": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect.",
    "values": null,
    "note": "single rank"
   },
@@ -658,19 +658,19 @@
    "values": [
     [
      33,
-     2,
+     3,
      15,
      5
     ],
     [
      67,
-     2,
+     3,
      15,
      5
     ],
     [
      100,
-     2,
+     3,
      15,
      5
     ]

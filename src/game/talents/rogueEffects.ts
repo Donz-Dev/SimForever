@@ -574,6 +574,8 @@ export const ROGUE_TALENT_EFFECTS: Readonly<Record<string, TalentEffects>> = {
   boot_knife: [
     { kind: 'abilityBonus', abilityId: 'shank', key: 'bootKnifeChance', valueIndex: 0 },
     { kind: 'abilityBonus', abilityId: 'shank', key: 'bootKnifePoints', valueIndex: 1 },
+    // "reduces the cost of your next finishing move by {2} Energy" (2026-12-04).
+    { kind: 'abilityBonus', abilityId: 'shank', key: 'bootKnifeEnergy', valueIndex: 2 },
   ],
 
   /*

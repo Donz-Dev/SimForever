@@ -393,9 +393,10 @@ describe("the instant-cast coefficient, and the two Judgements that did not use 
     expect(measuredFor(SEAL_OF_RIGHTEOUSNESS)).toBeCloseTo(1.5 / 3.5, 4);
   });
 
-  it('delivers 1.5/3.5 for Seal of Fury, where it was 0.45', () => {
+  it('delivers 1.5/3.5 for Seal of Fury, where it was 0.45 -- cut by about 18% since 2026-12-04', () => {
     expect(JUDGEMENT_OF_FURY_SP_COEFFICIENT).toBeCloseTo(1.5 / 3.5, 12);
-    expect(measuredFor(SEAL_OF_FURY)).toBeCloseTo(1.5 / 3.5, 4);
+    // The coefficient is unchanged; the whole hit, its share included, is x0.82.
+    expect(measuredFor(SEAL_OF_FURY)).toBeCloseTo((1.5 / 3.5) * 0.82, 4);
   });
 
   it('agrees with every other instant on the sheet, which is where the figure came from', () => {
