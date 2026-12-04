@@ -102,6 +102,8 @@ export interface DamageTelemetryEvent extends TelemetryBase {
   readonly absorbed: number;
   /** This hit generates no threat. See `DamageRequest.noThreat`. */
   readonly noThreat?: boolean;
+  /** Replaces the ability's own threat multiplier. See `DamageRequest.threatShares`. */
+  readonly threatMultiplier?: number;
   /** Portion of `amount` that exceeded the target's remaining health. */
   readonly overkill: number;
   /**

@@ -143,7 +143,11 @@ export const ASPECT_OF_THE_BEAST_ABILITY: Ability = {
  * of 20, 26, 39, 65, 94, 134, 170 and 217." foreverchanges.pro wins where the
  * two sources disagree, by the owner's standing rule.
  */
-export const ARCANE_SHOT_DAMAGE = 280;
+/*
+ * 196 SINCE THE OWNER'S 2026-12-04 NOTES, "Arcane Shot damage reduced by 30%",
+ * which the client reads at 1.60.1.71139: "causes 196 Arcane damage". 280 x 0.7.
+ */
+export const ARCANE_SHOT_DAMAGE = 196;
 // 0.15 since 1.60.1.70755: "Attack Power coefficient raised from 0.1 to 0.15".
 export const ARCANE_SHOT_RAP_COEFFICIENT = 0.15;
 
@@ -524,6 +528,13 @@ export const STRIDER_KICK: Ability = {
   id: 'strider_kick',
   name: 'Strider Kick',
   cooldownMs: seconds(8),
+  /*
+   * SHARES A COOLDOWN WITH AIMED SHOT AND MULTI-SHOT, by the owner's 2026-12-04
+   * notes: Strider Kick puts the two on 8 sec, and either of them puts Strider
+   * Kick on 6 sec. One group does both, because a group's lockout is what the
+   * CASTER imposes -- Strider Kick's own 8, and Aimed Shot's or Multi-Shot's 6.
+   */
+  cooldownGroup: 'aimed_shot',
   attackTable: 'melee-special',
   onCast: ({ simulation, caster, target, ability }) => {
     if (!target) return;
@@ -898,6 +909,8 @@ export const VOLLEY: Ability = {
    * its ticks closer together.
    */
   affectedByHaste: false,
+  // "30 sec cooldown", the owner's 2026-12-04 notes and the client at 1.60.1.71139.
+  cooldownMs: seconds(30),
   interruptibleChannel: true,
   attackTable: 'ranged-special',
   targets: { maxTargets: Infinity },

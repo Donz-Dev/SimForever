@@ -418,7 +418,8 @@ const flametongueTotem: RaidBuff = {
  * ruleset owner (2026-11-02) -- "Gives party and raid members 20, 35, 50, 75
  * and 100 ranged attack power by rank instead of 15, 22, 30, 40 and 50."
  */
-export const TRUESHOT_AURA_RANGED_ATTACK_POWER = 100;
+// 90 since the owner's 2026-12-04 notes (was 100); the client reads 90 at rank 5.
+export const TRUESHOT_AURA_RANGED_ATTACK_POWER = 90;
 
 const trueshotAura: RaidBuff = {
   id: 'trueshot_aura',

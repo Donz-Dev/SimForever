@@ -262,8 +262,8 @@ describe('buffs on the character', () => {
   it('give Trueshot Aura ranged attack power and nothing else', () => {
     const plain = sheet([]);
     const buffed = sheet(['trueshot_aura']);
-    // 100 at rank 5, foreverchanges.pro's figure (2026-11-02); it was 50.
-    expect(buffed.stats.get('rangedAttackPower')).toBe(plain.stats.get('rangedAttackPower') + 100);
+    // 90 at rank 5 since the 2026-12-04 notes; 100 from 2026-11-02, 50 before.
+    expect(buffed.stats.get('rangedAttackPower')).toBe(plain.stats.get('rangedAttackPower') + 90);
     expect(buffed.stats.get('attackPower')).toBe(plain.stats.get('attackPower'));
   });
 

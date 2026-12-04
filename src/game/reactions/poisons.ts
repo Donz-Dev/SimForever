@@ -77,6 +77,8 @@ export const POISON_NAMES: Readonly<Record<PoisonId, string>> = {
 /** "Each strike has a 20% chance ... 76 to 100 Nature damage." Rank 6. */
 export const INSTANT_POISON_CHANCE = 0.2;
 export const INSTANT_POISON_DAMAGE = (76 + 100) / 2;
+/** "Its damage is increased by 20%" -- the owner's 2026-12-04 notes and the client. */
+export const INSTANT_POISON_DAMAGE_MULTIPLIER = 1.2;
 
 /** "Each strike has a 30% chance ..." Rank 5. */
 export const DEADLY_POISON_CHANCE = 0.3;
@@ -134,8 +136,8 @@ function instantPoisonHit(
     abilityId: 'instant_poison',
     abilityName: 'Instant Poison',
     school: 'nature',
-    baseAmount: INSTANT_POISON_DAMAGE * damageMultiplier,
-    powerCoefficient: INSTANT_POISON_AP_COEFFICIENT,
+    baseAmount: INSTANT_POISON_DAMAGE * damageMultiplier * INSTANT_POISON_DAMAGE_MULTIPLIER,
+    powerCoefficient: INSTANT_POISON_AP_COEFFICIENT * INSTANT_POISON_DAMAGE_MULTIPLIER,
     /*
      * NO `weaponSlot` AND NO `attackTable`. The strike that carried it already
      * rolled the table, so rolling again would give the poison its own chance

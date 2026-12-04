@@ -409,8 +409,14 @@ describe('the pre-cast (round 53)', () => {
     for (const wait of waits) expect(wait).toBeLessThanOrEqual(Math.round(0.8 * fullCast) + 1);
   });
 
+  /*
+   * SEED 2, NOT THE DEFAULT. Since Oath of Light's +50% (2026-12-04) the default
+   * seed's tank fight cancels all seven of its Holy Lights -- Flash of Light now
+   * keeps up -- so nothing lands for these two to read. Which seed lands one is
+   * a rotation outcome; the pre-cast rule is what they pin.
+   */
   it('charges a pre-cast that completes at the moment it lands, and only then', () => {
-    const { events } = fight('tank');
+    const { events } = fight('tank', 2);
     const landed = events.filter(
       (event): event is Extract<TelemetryEvent, { type: 'heal' }> =>
         event.type === 'heal' && event.sourceId === HEALER_ID && event.abilityId === 'holy_light',
@@ -429,7 +435,7 @@ describe('the pre-cast (round 53)', () => {
   });
 
   it('lets a pre-cast finish when the tank has dropped by the time it is asked', () => {
-    const { events } = fight('tank');
+    const { events } = fight('tank', 2);
     const completed = events.filter(
       (event) => event.type === 'heal' && event.sourceId === HEALER_ID && event.abilityId === 'holy_light',
     );

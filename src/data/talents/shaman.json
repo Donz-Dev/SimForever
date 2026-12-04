@@ -147,7 +147,7 @@
      "tier": 20,
      "requires": null,
      "requiresRanks": null,
-     "description": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%."
+     "description": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%. It also reduces their Mana cost by 50%."
     },
     {
      "row": 4,
@@ -241,7 +241,7 @@
      "tier": 5,
      "requires": null,
      "requiresRanks": null,
-     "description": "Increases your Attack Power by an amount equal to 150% of your Intellect."
+     "description": "Increases your Attack Power by an amount equal to 100% of your Intellect."
     },
     {
      "row": 1,
@@ -318,7 +318,7 @@
      "tier": 15,
      "requires": null,
      "requiresRanks": null,
-     "description": "Instantly strike for 150% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec."
+     "description": "Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec."
     },
     {
      "row": 3,
@@ -373,7 +373,7 @@
      "tier": 25,
      "requires": null,
      "requiresRanks": null,
-     "description": "When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec."
+     "description": "When you deal damage with a melee attack, you have a chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec. Activates about 10 times per minute. It also increases your spell hit chance by 9% and that spell’s damage by 15% per stack."
     },
     {
      "row": 6,

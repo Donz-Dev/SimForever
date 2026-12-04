@@ -448,10 +448,11 @@ describe('the 1.60.1.70755 Rogue talents', () => {
   });
 });
 
-describe('Mutilate’s "+20% against Poisoned targets"', () => {
+// +50% since the owner's 2026-12-04 notes; it was +20%.
+describe('Mutilate’s "+50% against Poisoned targets"', () => {
   it('rides on the poison DEBUFF, which is what makes a target poisoned', () => {
-    expect(MUTILATE_POISONED_BONUS).toBe(0.2);
-    expect(deadlyPoisonAura().attackerAbilityModifiers?.mutilate?.damageMultiplier).toBeCloseTo(1.2, 10);
+    expect(MUTILATE_POISONED_BONUS).toBe(0.5);
+    expect(deadlyPoisonAura().attackerAbilityModifiers?.mutilate?.damageMultiplier).toBeCloseTo(1.5, 10);
   });
 
   it('is read off the TARGET and only for Mutilate', () => {
@@ -460,7 +461,7 @@ describe('Mutilate’s "+20% against Poisoned targets"', () => {
     expect((target.abilityModifierAgainst('mutilate').damageMultiplier ?? 1)).toBe(1);
 
     simulation.applyAura(target, deadlyPoisonAura(), 'attacker');
-    expect((target.abilityModifierAgainst('mutilate').damageMultiplier ?? 1)).toBeCloseTo(1.2, 10);
+    expect((target.abilityModifierAgainst('mutilate').damageMultiplier ?? 1)).toBeCloseTo(1.5, 10);
     expect((target.abilityModifierAgainst('backstab').damageMultiplier ?? 1)).toBe(1);
     // An auto attack carries no ability id and is never selected.
     expect((target.abilityModifierAgainst(undefined).damageMultiplier ?? 1)).toBe(1);
@@ -471,7 +472,7 @@ describe('Mutilate’s "+20% against Poisoned targets"', () => {
     const simulation = buildSimulation([makeAttacker(), target]);
     for (let i = 0; i < 5; i += 1) simulation.applyAura(target, deadlyPoisonAura(), 'attacker');
     expect(target.auras.stacksOf('deadly_poison')).toBe(5);
-    expect((target.abilityModifierAgainst('mutilate').damageMultiplier ?? 1)).toBeCloseTo(1.2, 10);
+    expect((target.abilityModifierAgainst('mutilate').damageMultiplier ?? 1)).toBeCloseTo(1.5, 10);
   });
 });
 
@@ -480,9 +481,10 @@ describe('Mutilate’s "+20% against Poisoned targets"', () => {
 // ---------------------------------------------------------------------------
 
 describe('Hemorrhage makes Rupture hit harder, and nothing else', () => {
-  it('is +15% on the target, keyed to the one ability', () => {
-    expect(HEMORRHAGE_RUPTURE_BONUS).toBe(15);
-    expect(HEMORRHAGE_DEBUFF.attackerAbilityModifiers?.rupture?.damageMultiplier).toBeCloseTo(1.15, 10);
+  // +40% since the owner's 2026-12-04 notes; it was +15%.
+  it('is +40% on the target, keyed to the one ability', () => {
+    expect(HEMORRHAGE_RUPTURE_BONUS).toBe(40);
+    expect(HEMORRHAGE_DEBUFF.attackerAbilityModifiers?.rupture?.damageMultiplier).toBeCloseTo(1.4, 10);
   });
 
   it('is NOT a school multiplier, which would raise every swing too', () => {
@@ -490,7 +492,7 @@ describe('Hemorrhage makes Rupture hit harder, and nothing else', () => {
     const simulation = buildSimulation([makeAttacker(), target]);
     simulation.applyAura(target, HEMORRHAGE_DEBUFF, 'attacker');
 
-    expect((target.abilityModifierAgainst('rupture').damageMultiplier ?? 1)).toBeCloseTo(1.15, 10);
+    expect((target.abilityModifierAgainst('rupture').damageMultiplier ?? 1)).toBeCloseTo(1.4, 10);
     // Rupture is PHYSICAL, so a school-wide reading would catch all of these.
     expect(target.damageTakenMultiplierFor('physical')).toBe(1);
     expect((target.abilityModifierAgainst('backstab').damageMultiplier ?? 1)).toBe(1);

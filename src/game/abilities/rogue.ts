@@ -10,6 +10,8 @@ import {
   COLD_BLOOD_ABILITIES,
   DEATH_MARK_CAP_AP_PER_POINT,
   DEATH_MARK_CAP_BY_COMBO_POINT,
+  DEATH_MARK_CAP_MULTIPLIER,
+  bootKnifeAura,
   DEATH_MARK_STORED_PER_POINT,
   GHOSTLY_STRIKE_OPENER,
   STEALTH,
@@ -232,7 +234,8 @@ export const BACKSTAB: Ability = {
  * an additional 79 with each weapon". It was 75% and 50.
  */
 export const MUTILATE_BASE_DAMAGE = 79;
-export const MUTILATE_WEAPON_FRACTION = 0.9;
+// 100% since the owner's 2026-12-04 notes (was 90%), as the client reads at 1.60.1.71139.
+export const MUTILATE_WEAPON_FRACTION = 1.0;
 export const MUTILATE_COMBO_POINTS = 2;
 
 export const MUTILATE: Ability = {
@@ -274,11 +277,14 @@ export const MUTILATE: Ability = {
 };
 
 /**
- * "100% weapon damage (145% if a Dagger is equipped) and causes the target to
- * take 15% increased Rupture damage. Awards 1 Combo Point."
+ * "145% weapon damage (210% if a Dagger is equipped) and causes the target to
+ * take 40% increased Rupture and Garrote damage. Awards 1 Combo Point."
+ *
+ * 145, 210 AND 40 SINCE THE OWNER'S 2026-12-04 NOTES, as the client reads at
+ * 1.60.1.71139. They were 100, 145 and 15.
  */
-export const HEMORRHAGE_WEAPON_FRACTION = 1.0;
-export const HEMORRHAGE_DAGGER_FRACTION = 1.45;
+export const HEMORRHAGE_WEAPON_FRACTION = 1.45;
+export const HEMORRHAGE_DAGGER_FRACTION = 2.1;
 
 export const HEMORRHAGE: Ability = {
   id: 'hemorrhage',
@@ -376,6 +382,15 @@ export const GHOSTLY_STRIKE: Ability = {
  * confident it was read correctly. The engine's combat table supplies the
  * variance a real cast shows.
  */
+/*
+ * ----------------------------------------------------------------------------
+ * THE 2026-12-04 ROGUE NUMBERS, the owner's notes, which the client states at
+ * 1.60.1.71139 as a sentence appended to an unchanged tooltip -- "Its damage is
+ * increased by 11%". So each is a multiplier on the WHOLE hit, flat damage and
+ * attack power share alike, and the tooltip's own figures stay as they were.
+ * ----------------------------------------------------------------------------
+ */
+export const EVISCERATE_DAMAGE_MULTIPLIER = 1.11;
 export const EVISCERATE_BY_COMBO_POINT: readonly number[] = [278, 448, 618, 788, 958];
 
 export const EVISCERATE: Ability = {
@@ -403,7 +418,7 @@ export const EVISCERATE: Ability = {
       abilityName: ability.name,
       school: PHYSICAL,
       // The flat figure for the points spent, which the coefficient adds to.
-      baseAmount: EVISCERATE_BY_COMBO_POINT[spent - 1],
+      baseAmount: EVISCERATE_BY_COMBO_POINT[spent - 1] * EVISCERATE_DAMAGE_MULTIPLIER,
       /*
        * 4% OF ATTACK POWER PER COMBO POINT SPENT, so a five-point Eviscerate
        * carries 20%.
@@ -413,7 +428,7 @@ export const EVISCERATE: Ability = {
        * coefficient audit found it flat, the owner supplied the rate, and the
        * `unmodelled` note that used to sit here has expired with it.
        */
-      powerCoefficient: EVISCERATE_AP_COEFFICIENT_PER_COMBO_POINT * spent,
+      powerCoefficient: EVISCERATE_AP_COEFFICIENT_PER_COMBO_POINT * spent * EVISCERATE_DAMAGE_MULTIPLIER,
       attackTable: ability.attackTable,
       weaponSlot: MAIN_HAND,
     });
@@ -938,6 +953,7 @@ export const SHANK_WEAPON_FRACTION = 0.5;
 export const SHANK_ENERGY_BONUS = 'flashOfSteelEnergy';
 export const SHANK_BOOT_KNIFE_CHANCE = 'bootKnifeChance';
 export const SHANK_BOOT_KNIFE_POINTS = 'bootKnifePoints';
+export const SHANK_BOOT_KNIFE_ENERGY = 'bootKnifeEnergy';
 export const SHANK_VENOM_FLAG = 'venom';
 
 export const SHANK: Ability = {
@@ -979,6 +995,10 @@ export const SHANK: Ability = {
         'Boot Knife',
         ability.bonuses?.[SHANK_BOOT_KNIFE_POINTS] ?? 2,
       );
+      // "When it triggers, it also reduces the cost of your next finishing move
+      // by 10 Energy" -- the 2026-12-04 clause, index 2 of the talent's row.
+      const discount = ability.bonuses?.[SHANK_BOOT_KNIFE_ENERGY] ?? 0;
+      if (discount > 0) simulation.applyAura(caster, bootKnifeAura(discount), caster.id);
     }
   },
 };
@@ -1013,8 +1033,9 @@ export const DEATH_MARK: Ability = {
         stored: 0,
         rate: DEATH_MARK_STORED_PER_POINT * points * storage,
         cap:
-          DEATH_MARK_CAP_BY_COMBO_POINT[points - 1] +
-          DEATH_MARK_CAP_AP_PER_POINT * points * caster.stats.get('attackPower'),
+          DEATH_MARK_CAP_MULTIPLIER *
+          (DEATH_MARK_CAP_BY_COMBO_POINT[points - 1] +
+            DEATH_MARK_CAP_AP_PER_POINT * points * caster.stats.get('attackPower')),
       }),
       caster.id,
     );

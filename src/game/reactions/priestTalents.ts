@@ -39,7 +39,12 @@ const SHADOW_DAMAGE_SPELLS = new Set([
  * up on their own while the priest casts something else.
  * ----------------------------------------------------------------------------
  */
-export const SHADOW_WEAVING_PERCENT_PER_STACK = 2;
+/*
+ * 3 SINCE THE OWNER'S 2026-12-04 NOTES (was 2), which the client's own row reads
+ * at 1.60.1.71139 -- index 1 of `[33, 3, 15, 5]`. Kept as a constant because the
+ * builder is handed only the chance.
+ */
+export const SHADOW_WEAVING_PERCENT_PER_STACK = 3;
 
 export const shadowWeaving: TalentReactionBuilder = (chancePercent) => ({
   id: 'shadow_weaving',

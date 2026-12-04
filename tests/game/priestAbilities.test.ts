@@ -212,12 +212,13 @@ describe('Improved Mind Flay, which now compounds across the channel', () => {
      * both shapes.
      * ========================================================================
      */
-    expect(talentNumber('priest', 'improved_mind_flay', 2, 0)).toBe(20);
+    // 18/25 since 1.60.1.71139, the 2026-12-04 notes (was 10/20).
+    expect(talentNumber('priest', 'improved_mind_flay', 2, 0)).toBe(25);
     expect(talentNumber('priest', 'improved_mind_flay', 2, 1)).toBeUndefined();
     expect(talentNumber('priest', 'improved_mind_flay', 2, 2)).toBeUndefined();
 
     const build = talentBuild('priest', legalise({ improved_mind_flay: 2 }, 'priest'));
-    expect(build.abilityBonuses.get('mind_flay')?.[MIND_FLAY_ESCALATION_BONUS]).toBe(20);
+    expect(build.abilityBonuses.get('mind_flay')?.[MIND_FLAY_ESCALATION_BONUS]).toBe(25);
 
     /*
      * AND IT IS NO LONGER A FLAT MULTIPLIER, which is the half that would rot
@@ -228,19 +229,19 @@ describe('Improved Mind Flay, which now compounds across the channel', () => {
     expect(build.abilityModifiers.for('mind_flay').damageMultiplier ?? 1).toBe(1);
   });
 
-  it('is worth half as much at one rank, so the two ranks differ', () => {
+  it('is worth less at one rank, so the two ranks differ', () => {
     /*
      * NOT THE RANK-1 FIGURE, which is the specific wrong answer the old index
      * produced. Asserting 20 alone would also pass a build that had silently
      * dropped to rank 1.
      */
     const one = talentBuild('priest', legalise({ improved_mind_flay: 1 }, 'priest'));
-    expect(one.abilityBonuses.get('mind_flay')?.[MIND_FLAY_ESCALATION_BONUS]).toBe(10);
+    expect(one.abilityBonuses.get('mind_flay')?.[MIND_FLAY_ESCALATION_BONUS]).toBe(18);
   });
 
-  it('is 2/2 in the profile, so the profile gets the full 20%', () => {
+  it('is 2/2 in the profile, so the profile gets the full 25%', () => {
     const build = talentBuild('priest', shadowBuild().talents);
-    expect(build.abilityBonuses.get('mind_flay')?.[MIND_FLAY_ESCALATION_BONUS]).toBe(20);
+    expect(build.abilityBonuses.get('mind_flay')?.[MIND_FLAY_ESCALATION_BONUS]).toBe(25);
   });
 
   it('leaves the FIRST tick alone and raises each one after it', () => {
@@ -310,11 +311,11 @@ describe('Improved Mind Flay, which now compounds across the channel', () => {
     expect(flat).toHaveLength(MIND_FLAY_TICKS);
     for (const amount of flat) expect(amount).toBeCloseTo(flat[0], 6);
 
-    // With it at 2/2 each instance is 1.20 times the one before.
+    // With it at 2/2 each instance is 1.25 times the one before.
     const escalating = ticksFor(2);
     expect(escalating).toHaveLength(MIND_FLAY_TICKS);
     for (let index = 1; index < escalating.length; index += 1) {
-      expect(escalating[index] / escalating[index - 1], `tick ${index + 1}`).toBeCloseTo(1.2, 4);
+      expect(escalating[index] / escalating[index - 1], `tick ${index + 1}`).toBeCloseTo(1.25, 4);
     }
     // And the FIRST instance is untouched, which is what "previous" requires.
     expect(escalating[0]).toBeCloseTo(flat[0], 6);

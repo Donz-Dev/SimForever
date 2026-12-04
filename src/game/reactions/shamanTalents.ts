@@ -99,7 +99,7 @@ export const elementalDevastation: TalentReactionBuilder = (critPercent) => ({
  */
 /*
  * 6/7/8/9/10 BY RANK SINCE THE OWNER'S 2026-11-11 NOTE, read off the talent
- * row's INDEX 3, which `patchNoteValues.ts` carries ahead of the client. It
+ * row's INDEX 3, which the client ships since 1.60.1.71139. It
  * was 10 at every rank after 1.60.1.70755 doubled the owner's five; the note's
  * own "(was 20 times per minute regardless of rank)" disagrees with that, and
  * the prescription is what is applied.
@@ -108,6 +108,9 @@ export const elementalDevastation: TalentReactionBuilder = (critPercent) => ({
  * makes a five-stack Lightning Bolt instant and what a rank buys is RATE.
  */
 export const MAELSTROM_WEAPON_PPM_INDEX = 3;
+/** "It also increases your spell hit chance by {4}% and that spell's damage by {5}% per stack." */
+export const MAELSTROM_WEAPON_HIT_INDEX = 4;
+export const MAELSTROM_WEAPON_DAMAGE_INDEX = 5;
 
 export const maelstromWeapon: TalentReactionBuilder = (reductionPercentPerStack, values) => {
   const ppm = values?.[MAELSTROM_WEAPON_PPM_INDEX];
@@ -128,7 +131,15 @@ export const maelstromWeapon: TalentReactionBuilder = (reductionPercentPerStack,
     // `applyAura` adds a stack itself, up to `maxStacks`, and resets the
     // thirty seconds. Setting `stacks` here as well would count every proc
     // twice -- which the Warrior's Flurry does deliberately and this must not.
-    context.applyAura(actor, maelstromWeaponAura(reductionPercentPerStack), actor.id);
+    context.applyAura(
+      actor,
+      maelstromWeaponAura(
+        reductionPercentPerStack,
+        values?.[MAELSTROM_WEAPON_HIT_INDEX] ?? 0,
+        values?.[MAELSTROM_WEAPON_DAMAGE_INDEX] ?? 0,
+      ),
+      actor.id,
+    );
   },
   };
 };

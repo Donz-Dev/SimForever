@@ -53,7 +53,7 @@ describe('Lacerate is spell 1328617', () => {
     expect(LACERATE_DURATION_MS).toBe(15_000);
     expect(LACERATE_TICK_INTERVAL_MS).toBe(3_000);
     expect(LACERATE_TOTAL / (LACERATE_DURATION_MS / LACERATE_TICK_INTERVAL_MS)).toBe(4);
-    expect(LACERATE_TICK_WEAPON_FRACTION_PER_APPLICATION).toBe(0.1);
+    expect(LACERATE_TICK_WEAPON_FRACTION_PER_APPLICATION).toBe(0.2);
     expect(LACERATE_MAX_STACKS).toBe(5);
     expect(LACERATE.maxStacks).toBe(5);
     expect(LACERATE_ABILITY.cost).toEqual({ resource: 'rage', amount: 15 });

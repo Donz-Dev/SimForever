@@ -125,7 +125,7 @@
      "tier": 15,
      "requires": null,
      "requiresRanks": null,
-     "description": "Command a hawk to dive-bomb your targeted enemy, dealing 34 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot."
+     "description": "Command a hawk to dive-bomb your targeted enemy, dealing 25 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot."
     },
     {
      "row": 4,
@@ -285,7 +285,7 @@
      "tier": 10,
      "requires": null,
      "requiresRanks": null,
-     "description": "You deal 20% increased damage with all attacks while you do not have an active pet."
+     "description": "You deal 15% increased damage with all attacks while you do not have an active pet."
     },
     {
      "row": 3,
@@ -296,7 +296,7 @@
      "tier": 15,
      "requires": null,
      "requiresRanks": null,
-     "description": "Increases the Ranged Attack Power of party or raid members within 45 yds by 20."
+     "description": "Increases the Ranged Attack Power of party or raid members within 45 yds by 15."
     },
     {
      "row": 3,

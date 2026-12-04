@@ -3,15 +3,14 @@ import { dealDamage, isWeaponUse, spellPowerAgainst } from '../../engine';
 import { ppmChance } from '../items/procs';
 import {
   SEAL_OF_COMMAND_SP_COEFFICIENT,
-  SEAL_OF_FURY_SP_COEFFICIENT,
 } from '../combat/coefficients';
 import {
   JUDGEMENT_OF_THE_CRUSADER,
   SEAL_OF_COMMAND_WEAPON_FRACTION,
-  SEAL_OF_FURY_DAMAGE,
   UNSEALED_WRATH_AURA_IDS,
   activeSeal,
   sealDamage,
+  sealOfFuryDamage,
   sealOfFuryShield,
   sealOfRighteousnessBase,
   sealOfRighteousnessCoefficient,
@@ -321,13 +320,9 @@ export function sealOfFuryProc(): Reaction {
         attack,
         'seal_of_fury',
         'Seal of Fury',
-        // Its flat 35 PLUS the sheet's 10% spell power. The 35 is not part of
-        // the coefficient and must not be replaced by it.
-        sealDamage(
-          SEAL_OF_FURY_DAMAGE,
-          spellPowerAgainst(actor, attack.defender, HOLY),
-          SEAL_OF_FURY_SP_COEFFICIENT,
-        ),
+        // Its flat 35 PLUS the sheet's 10% spell power, cut by about 18%. The
+        // 35 is not part of the coefficient and must not be replaced by it.
+        sealOfFuryDamage(spellPowerAgainst(actor, attack.defender, HOLY)),
       );
     },
   };
@@ -428,7 +423,7 @@ function fireStoredSeal(
       attack,
       'unsealed_wrath',
       'Unsealed Wrath (Seal of Fury)',
-      sealDamage(SEAL_OF_FURY_DAMAGE, spellPowerAgainst(actor, attack.defender, HOLY), SEAL_OF_FURY_SP_COEFFICIENT),
+      sealOfFuryDamage(spellPowerAgainst(actor, attack.defender, HOLY)),
     );
     return;
   }

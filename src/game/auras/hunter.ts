@@ -67,7 +67,8 @@ const hasteFromPercent = (percent: number) =>
  * The notes: "Fixed an issue where Rank 4 Hunter's Mark was providing less
  * Ranged Attack Power than Rank 3."
  */
-export const HUNTERS_MARK_RANGED_ATTACK_POWER = 143;
+// 90 since the owner's 2026-12-04 notes (was 143); the client reads 90 at 1.60.1.71139.
+export const HUNTERS_MARK_RANGED_ATTACK_POWER = 90;
 export const HUNTERS_MARK_DURATION_MS = seconds(120);
 
 export const HUNTERS_MARK: AuraDefinition = {
@@ -612,8 +613,13 @@ export const BESTIAL_WRATH: AuraDefinition = {
  * than halved.
  * ----------------------------------------------------------------------------
  */
-export const HAWK_DAMAGE_PER_STRIKE = 108;
-export const HAWK_RANGED_ATTACK_POWER_COEFFICIENT = 0.05;
+/*
+ * 82 AND 4% SINCE THE OWNER'S 2026-12-04 NOTES: Summon Hawk's damage down about
+ * 25% and its ranged attack power share 5% -> 4%. 82 is the client's own figure
+ * at 1.60.1.71139, rank 4 -- "dealing 82 Physical damage" -- where it read 108.
+ */
+export const HAWK_DAMAGE_PER_STRIKE = 82;
+export const HAWK_RANGED_ATTACK_POWER_COEFFICIENT = 0.04;
 export const HAWK_DURATION_MS = seconds(18);
 export const HAWK_STRIKE_INTERVAL_MS = seconds(2);
 export const HAWK_MAX_ACTIVE = 2;
@@ -748,7 +754,8 @@ export function activeHawks(actor: { auras: { has(id: string): boolean } }): num
  * is always true for it -- which is the honest reading of a talent whose whole
  * point is that you chose not to bring one.
  */
-export const LONE_WOLF_DAMAGE = 1.2;
+// 15% since the owner's 2026-12-04 notes (was 20%), as the 1.60.1.71139 talent reads.
+export const LONE_WOLF_DAMAGE = 1.15;
 
 export const LONE_WOLF: AuraDefinition = {
   id: 'lone_wolf',

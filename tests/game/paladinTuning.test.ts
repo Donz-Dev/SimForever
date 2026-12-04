@@ -249,15 +249,15 @@ describe('Champion of the Light, and the Hammer of Wrath it makes', () => {
 /* -------------------------------------------------------------------------- */
 
 describe('Improved Righteous Fury', () => {
-  it('reduces all damage taken by 9% at 3/3, which the Protection build takes', () => {
-    // 9% since 1.60.1.70707; it was 6%.
-    expect(talentNumber('paladin', 'improved_righteous_fury', 3, 0)).toBe(9);
-    expect(righteousFury(9).damageTakenMultiplier).toBeCloseTo(0.91, 10);
+  it('reduces all damage taken by 12% at 3/3, which the Protection build takes', () => {
+    // 12% since 1.60.1.71139 (4/8/12, the 2026-12-04 notes); 9% at 1.60.1.70707.
+    expect(talentNumber('paladin', 'improved_righteous_fury', 3, 0)).toBe(12);
+    expect(righteousFury(12).damageTakenMultiplier).toBeCloseTo(0.88, 10);
   });
 
   it('carries its percentage on the ability, so an untalented cast is plain', () => {
     const prot = abilityOf('prot_pally', 'righteous_fury')!;
-    expect(prot.bonuses?.[IMPROVED_RIGHTEOUS_FURY_FLAG]).toBe(9);
+    expect(prot.bonuses?.[IMPROVED_RIGHTEOUS_FURY_FLAG]).toBe(12);
 
     const ret = abilityOf('pally_ret', 'righteous_fury')!;
     expect(ret.bonuses?.[IMPROVED_RIGHTEOUS_FURY_FLAG]).toBeUndefined();
@@ -278,7 +278,7 @@ describe('Improved Righteous Fury', () => {
     expect(
       castAbility(simulation, actor, actor.abilities.get('righteous_fury')!, undefined),
     ).toEqual({ ok: true });
-    expect(actor.damageTakenMultiplierFor('physical')).toBeCloseTo(0.91, 10);
+    expect(actor.damageTakenMultiplierFor('physical')).toBeCloseTo(0.88, 10);
   });
 });
 
@@ -337,14 +337,14 @@ describe('Iron Creed', () => {
 
     /*
      * AND THE TWO REDUCTIONS MULTIPLY, which is the rule every other
-     * damage-taken multiplier here follows: 0.91 x 0.94.
+     * damage-taken multiplier here follows: 0.88 x 0.94.
      */
-    expect(actor.damageTakenMultiplierFor('physical')).toBeCloseTo(0.91 * 0.94, 10);
+    expect(actor.damageTakenMultiplierFor('physical')).toBeCloseTo(0.88 * 0.94, 10);
 
     // Six seconds, then back to Righteous Fury's alone.
     simulation.advanceTo(seconds(29));
     expect(actor.auras.has('iron_creed')).toBe(false);
-    expect(actor.damageTakenMultiplierFor('physical')).toBeCloseTo(0.91, 10);
+    expect(actor.damageTakenMultiplierFor('physical')).toBeCloseTo(0.88, 10);
   });
 });
 

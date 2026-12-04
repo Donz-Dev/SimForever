@@ -256,7 +256,32 @@ export const SEAL_OF_THE_CRUSADER: AuraDefinition = {
  * the only Paladin holding a shield and the only one that is hit back.
  */
 export const SEAL_OF_FURY_DAMAGE = 35;
-export const SEAL_OF_FURY_ABSORB_FRACTION = 0.5;
+/*
+ * 100% SINCE THE OWNER'S 2026-12-04 NOTES (was 50%): "each attack also grants an
+ * absorb shield equal to 100% of the Holy damage dealt", as the client reads at
+ * 1.60.1.71139.
+ */
+export const SEAL_OF_FURY_ABSORB_FRACTION = 1;
+
+/*
+ * ----------------------------------------------------------------------------
+ * SEAL OF FURY, ITS JUDGEMENT AND HOLY SHIELD DEAL ABOUT 18% LESS, by the
+ * owner's 2026-12-04 notes, and the client says it in the same words at
+ * 1.60.1.71139: "The damage of the Seal and of unleashing it is reduced by about
+ * 18%" and, on Holy Shield, "Its damage is reduced by about 18%". The tooltips'
+ * own figures did not move, so the cut is a multiplier on the whole hit -- flat
+ * damage AND the spell power share.
+ *
+ * "ABOUT" 18% IS READ AS EXACTLY 0.82. A flagged reading: the client gives no
+ * other number, and the true factor could be any rounding of one.
+ * ----------------------------------------------------------------------------
+ */
+export const FURY_DAMAGE_MULTIPLIER = 0.82;
+
+/** One Seal of Fury hit: its flat 35 plus 10% of Holy spell power, cut to 82%. */
+export function sealOfFuryDamage(spellPower: number): number {
+  return FURY_DAMAGE_MULTIPLIER * sealDamage(SEAL_OF_FURY_DAMAGE, spellPower, SEAL_OF_FURY_SP_COEFFICIENT);
+}
 
 export const SEAL_OF_FURY: AuraDefinition = {
   id: 'seal_of_fury',
@@ -302,8 +327,7 @@ export function sealOfFuryShield(): AuraDefinition {
     durationMs: SEAL_DURATION_MS,
     refreshBehaviour: 'reset',
     absorb: (target) =>
-      SEAL_OF_FURY_ABSORB_FRACTION *
-      sealDamage(SEAL_OF_FURY_DAMAGE, spellPowerFor(target, 'holy'), SEAL_OF_FURY_SP_COEFFICIENT),
+      SEAL_OF_FURY_ABSORB_FRACTION * sealOfFuryDamage(spellPowerFor(target, 'holy')),
     /*
      * SPENT TO PREVENT DAMAGE, so a revive drops it, exactly as Templar's
      * Bulwark and the Warrior's Last Stand do.
@@ -505,7 +529,8 @@ export function vengeanceAura(percentPerStack: number, maxStacks = VENGEANCE_MAX
  * ----------------------------------------------------------------------------
  */
 export const HOLY_SHIELD_BLOCK_CHANCE = 30;
-export const HOLY_SHIELD_DAMAGE = 221;
+/** The tooltip's 221, cut by about 18% (`FURY_DAMAGE_MULTIPLIER`), 2026-12-04. */
+export const HOLY_SHIELD_DAMAGE = 221 * FURY_DAMAGE_MULTIPLIER;
 export const HOLY_SHIELD_DURATION_MS = seconds(10);
 export const HOLY_SHIELD_CHARGES = 4;
 
@@ -593,7 +618,8 @@ export const RIGHTEOUS_FURY_THREAT_PERCENT = 90;
  * ADDING to the 33 would be 2.23 rather than 2.527; flagged where the threat
  * rule lives rather than decided on the wording.
  */
-export const RIGHTEOUS_FURY_ALL_THREAT_PERCENT = 33;
+// 80 since the owner's 2026-12-04 notes (was 33), as the 1.60.1.71139 client reads.
+export const RIGHTEOUS_FURY_ALL_THREAT_PERCENT = 80;
 
 /**
  * The percentage Improved Righteous Fury carries to the ability, as a key.
@@ -989,13 +1015,23 @@ export const CONSECRATION_GROUND: AuraDefinition = consecrationGround();
  * negative one, sized at the cast from what the caster actually has.
  * ----------------------------------------------------------------------------
  */
-export const OATH_OF_LIGHT_DURATION_MS = seconds(300);
+// An hour at 1.60.1.71139 -- "for 1 hr" -- where it read five minutes. Not in
+// the notes; applied from the client, and outlasts every fight either way.
+export const OATH_OF_LIGHT_DURATION_MS = seconds(3600);
+
+/*
+ * "ITS BENEFITS ARE INCREASED BY ABOUT 50%", the owner's 2026-12-04 notes and
+ * the client's own words. The client's figures render as 0 at 1.60.1.71139, so
+ * the 50% is applied to the figures this file already carried, read as exactly
+ * 1.5 -- the same flagged reading as `FURY_DAMAGE_MULTIPLIER`.
+ */
+export const OATH_OF_LIGHT_BENEFIT_MULTIPLIER = 1.5;
 
 /** "Up to" this much more healing on the Oath target, per ability. */
 export const OATH_OF_LIGHT_HEALING: Readonly<Record<string, number>> = {
-  holy_light: 400,
-  flash_of_light: 115,
-  holy_shock: 229,
+  holy_light: 400 * OATH_OF_LIGHT_BENEFIT_MULTIPLIER,
+  flash_of_light: 115 * OATH_OF_LIGHT_BENEFIT_MULTIPLIER,
+  holy_shock: 229 * OATH_OF_LIGHT_BENEFIT_MULTIPLIER,
 };
 
 export function oathOfLight(boundlessLightPercent = 0): AuraDefinition {

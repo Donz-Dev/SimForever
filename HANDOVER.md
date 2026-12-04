@@ -107,6 +107,123 @@ figures the owner measured rather than this repository -- see **The baseline is
 the owner's now** below, which also says which rows of the table further down
 are stale.
 
+## Round 98: the 2026-12-04 class changes, client 1.60.1.71139
+
+Round one. Leave room for a second.
+
+| | what it was | largest effect |
+| --- | --- | --- |
+| 1 | the owner's notes for six classes, five talent trees captured, two silent client changes | Pure Hemo **+169.3** |
+
+**THE SOURCE.** `foreverchanges.pro` at 1.60.1.71139: the Hunter, Paladin,
+Priest, Rogue and Shaman talent trees were captured into
+`tools/data/foreverchanges-<class>-talents-71139.json` (hashed in the browser
+and on disk) and imported with `--capture`. The spellbook pages were read for
+every changed ability. **Most ability changes are a sentence added to an
+unchanged tooltip** -- "Its damage is increased by 11%" -- so each one is a
+multiplier on the whole hit, flat damage and coefficient alike.
+
+**WHAT CHANGED:**
+
+- **Druid.** Lacerate's weapon damage per stack is now 20% (was 10%). Threat:
+  Maul x1.2, Primal Bite x2.1, and Lacerate x1.5 on its weapon damage and x2.3
+  on its bleed. Those three were `PLACEHOLDER_`s and are now sourced; Swipe's
+  x2 is still a placeholder. **One Lacerate tick carries both halves**, so
+  `DamageRequest.threatShares` blends the two multipliers by each half's
+  pre-modifier damage. The blend is exact, because every later step scales
+  the whole hit.
+- **Hunter.**
+  - Arcane Shot 196, Hunter's Mark 90, Trueshot Aura 90, Lone Wolf 15%, Volley
+    on a 30 sec cooldown.
+  - The Hawk does 82 + 4% RAP (was 108 + 5%).
+  - Strider Kick joins the `aimed_shot` cooldown group: it puts the two shots on
+    8 sec, and either shot puts it on 6.
+- **Paladin.**
+  - Righteous Fury's all-threat bonus is 80% (was 33%).
+  - Seal of Fury's absorb is 100% of the damage dealt (was 50%).
+  - Holy Shock's base heal is +20%, and Oath of Light's figures are x1.5.
+  - Seal of Fury, its Judgement and Holy Shield all take x0.82 (`FURY_DAMAGE_MULTIPLIER`).
+  - Improved Righteous Fury is now 4/8/12, from the data.
+- **Priest.** Shadow Weaving is 3% a stack and Improved Mind Flay is 18/25,
+  both from the data.
+- **Rogue.**
+  - Eviscerate x1.11, Deadly Poison x1.35, Instant Poison x1.20, Garrote and
+    Rupture x1.18.
+  - Mutilate does 100% weapon damage, and +50% against a poisoned target.
+  - Hemorrhage does 145% (210% with a dagger), and +40% to Rupture and Garrote.
+  - Death Mark's cap is x1.5.
+  - Aggression is 10/20/30, from the data.
+  - **Boot Knife** now also takes 10 energy off the next finisher.
+    `bootKnifeAura` is a one-charge cast modifier, and its list of finishers is
+    NAMED in `ROGUE_FINISHER_IDS`.
+- **Shaman.**
+  - Call of Thunder halves the mana cost of Lightning Bolt and Chain Lightning.
+    The 50 is hand-filled at index 1 of its single-rank row.
+  - Lightning Mastery's cooldown is 2 min.
+  - **Maelstrom Weapon** reads hit 1/3/5/7/9 and Lightning Bolt damage
+    3/6/9/12/15 per stack, at indices 4 and 5. The stacks are spent when the
+    bolt STARTS casting, so a new engine hook, `AuraDefinition.onCastChargeSpent`,
+    applies `maelstromPowerAura` sized at the stacks spent, and the bolt removes
+    it after its damage.
+  - **THE PATCH-NOTE LAYER IS DELETED A FOURTH TIME**: the client now ships
+    Maelstrom's whole row, rate included.
+
+**TWO CLIENT CHANGES IN NO NOTE, applied from the client:**
+
+- **Stormstrike does 100% weapon damage**, down from 150%. This is most of
+  Spellhance's -43.5.
+- **Mental Dexterity converts 33/66/100% of Intellect** to attack power, down
+  from 50/100/150%. It comes from the data.
+
+Also applied from the client: **Oath of Light lasts an hour** (was five
+minutes), which outlasts every fight either way.
+
+**THE MEASUREMENT** (300 fights a profile, against `main` at d92dd8a). Every
+profile in an untouched class came back at 0.0 to the decimal.
+
+| | before | after | |
+| --- | --- | --- | --- |
+| Pure Hemo | 900.7 | 1070.0 | +169.3 |
+| Hemo Dagger | 848.8 | 1012.2 | +163.4 |
+| Combat Mut | 944.5 | 1101.1 | +156.5 |
+| Venom | 951.7 | 1085.0 | +133.3 |
+| Combat | 1079.4 | 1188.5 | +109.2 |
+| Bear | 485.7 | 584.8 | +99.2 |
+| Shadow | 924.0 | 986.6 | +62.6 |
+| Enh Shaman | 1113.4 | 1111.9 | -1.6 noise |
+| Protribution | 596.9 | 558.5 | -38.4 |
+| Spellhance | 1038.8 | 995.4 | -43.5 |
+| Prot Pally | 592.1 | 548.5 | -43.6 |
+| BM Hunter | 1224.8 | 1162.6 | -62.3 |
+| LW Melee | 1292.1 | 1206.5 | -85.6 |
+| Hawk Melee | 1201.9 | 1102.1 | -99.9 |
+| LW Ranged | 1349.1 | 1245.9 | -103.1 |
+| Survival Weave | 1361.7 | 1257.1 | -104.6 |
+
+Ele Shaman did not move. Lightning Mastery's 2 min is longer than a 60 s
+fight, and Call of Thunder's halving does not bind a build that is not
+mana-bound in a minute. **Price it at 180 s before reading anything into that
+zero.**
+
+**QUESTIONS FOR THE OWNER:**
+
+1. **Stormstrike 150% -> 100%** and **Mental Dexterity 150 -> 100% of
+   Intellect** are in no note. Both are applied from the client. Are they
+   intended?
+2. **"About 18%" and "about 50%" are read as exactly 0.82 and 1.5.** Is either
+   a rounding of some other figure?
+3. **Maelstrom's hit is read as FLAT and its damage as PER STACK**, which is
+   where the sentence puts "per stack": +9% hit and +75% bolt damage at five
+   stacks of rank 5. Hit per stack would be 45%. Is that right?
+4. **The Maelstrom bonus reaches the bolt only, not a Lightning Overload copy**
+   of it. The copy lands after the bolt has removed the bonus.
+5. **Boot Knife's discount is held until a finisher spends it**, since no
+   duration is stated.
+6. **Primal Bite's note says "(was 3)"**, while this project carried mythicsim's
+   1.5. The prescription, 2.1, is applied.
+7. **Paladin tank DPS fell about 40** with the Fury cut. Their TPS rose with
+   Righteous Fury's 80%. Threat was not measured here.
+
 ## Round 97: stamina is 15 health a point above 20, and Lacerate is rank 1
 
 The owner's notes of 2026-12-04.
