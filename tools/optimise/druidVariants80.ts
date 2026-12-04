@@ -105,18 +105,18 @@ const ripLeft = (compare: 'atLeast' | 'atMost', s: number) => targetTime(compare
 /* ---------------------------------------------------------------- trees */
 
 const MOONKIN_BALANCE_NO_GENESIS = {
-  improved_wrath: 5,
+  starlight_wrath: 5,
   moonglow: 3,
-  improved_moonfire: 2,
+  moon_and_stars: 2,
   nature_s_majesty: 2,
   nature_s_reach: 2,
   nature_s_splendor: 1,
   insect_swarm: 1,
   vengeance: 5,
-  improved_starfire: 5,
+  improved_starfire: 2, // two ranks since 1.60.1.71139
   nature_s_grace: 1,
   eclipse: 3,
-  moonfury: 5,
+  dreamstate: 5, // was moonfury, removed at 1.60.1.71139
   moonkin_form: 1,
 };
 const MOON_RESTO_BASE = { nature_s_focus: 5, naturalist: 5 };
@@ -169,7 +169,7 @@ const BEAR_BASE = {
 
 const RESTO_BASE = {
   genesis: 5,
-  improved_moonfire: 2,
+  moon_and_stars: 2,
   nature_s_majesty: 2,
   nature_s_reach: 1,
   nature_s_splendor: 1,
@@ -431,7 +431,7 @@ export const VARIANT_GROUPS: Readonly<Record<string, readonly Variant[]>> = {
     { label: 'Feral Swiftness 2 -> Ferocity 5 (Rake 2 energy cheaper)', apply: delta(CAT_BASE, { feral_swiftness: 0, ferocity: 5 }) },
     { label: 'Feral Swiftness 2 -> Ferocity 4, Thick Hide 1', apply: delta(CAT_BASE, { feral_swiftness: 0, ferocity: 4, thick_hide: 1 }) },
     { label: 'Natural Instinct 2 -> Thick Hide 2 (crit damage out)', apply: delta(CAT_BASE, { natural_instinct: 0, thick_hide: 2 }) },
-    { label: 'Genesis 5 -> Improved Wrath 5 (periodic out)', apply: delta(CAT_BASE, { genesis: 0, improved_wrath: 5 }) },
+    { label: 'Genesis 5 -> Improved Wrath 5 (periodic out)', apply: delta(CAT_BASE, { genesis: 0, starlight_wrath: 5 }) },
     { label: 'Furor 5 -> Natural Shapeshifter 3 + Nature Focus 2 (inert for inert: a check)', apply: delta(CAT_BASE, { furor: 0, natural_shapeshifter: 3, nature_s_focus: 2, naturalist: 3 }) },
   ],
 
@@ -606,7 +606,7 @@ export const VARIANT_GROUPS: Readonly<Record<string, readonly Variant[]>> = {
     { label: 'Feral Charge 1 -> Ferocity 5', apply: delta(BEAR_BASE, { feral_charge: 0, ferocity: 5 }) },
     { label: 'Feral Swiftness 2 -> Ferocity 5, Brutal Impact 1', apply: delta(BEAR_BASE, { feral_swiftness: 0, ferocity: 5, brutal_impact: 1 }) },
     { label: 'Thick Hide 3 -> Ferocity 5, Brutal Impact 2', apply: delta(BEAR_BASE, { thick_hide: 0, ferocity: 5, brutal_impact: 2 }) },
-    { label: 'Genesis 5 -> Improved Wrath 5', apply: delta(BEAR_BASE, { genesis: 0, improved_wrath: 5 }) },
+    { label: 'Genesis 5 -> Improved Wrath 5', apply: delta(BEAR_BASE, { genesis: 0, starlight_wrath: 5 }) },
   ],
 
   w80bearPick: [
@@ -683,8 +683,8 @@ export const VARIANT_GROUPS: Readonly<Record<string, readonly Variant[]>> = {
   w80restoTalents: [
     { label: 'Windshaper, the shipped 11/0/40 -- the control', apply: race('windshaper_skyborne') },
     { label: 'Windshaper, Subtlety 3 -> Tranquil Spirit 5 + Natural Shapeshifter 2', apply: chain(race('windshaper_skyborne'), delta(RESTO_BASE, { subtlety: 0, tranquil_spirit: 5, natural_shapeshifter: 2 })) },
-    { label: 'Windshaper, Improved Moonfire 2 + Reach 1 -> Moonglow 3 (all dead; a check)', apply: chain(race('windshaper_skyborne'), delta(RESTO_BASE, { improved_moonfire: 0, nature_s_reach: 0, moonglow: 3 })) },
-    { label: 'Windshaper, Nature’s Majesty 2 -> Improved Wrath 2', apply: chain(race('windshaper_skyborne'), delta(RESTO_BASE, { nature_s_majesty: 0, nature_s_splendor: 0, improved_wrath: 3 })) },
+    { label: 'Windshaper, Improved Moonfire 2 + Reach 1 -> Moonglow 3 (all dead; a check)', apply: chain(race('windshaper_skyborne'), delta(RESTO_BASE, { moon_and_stars: 0, nature_s_reach: 0, moonglow: 3 })) },
+    { label: 'Windshaper, Nature’s Majesty 2 -> Improved Wrath 2', apply: chain(race('windshaper_skyborne'), delta(RESTO_BASE, { nature_s_majesty: 0, nature_s_splendor: 0, starlight_wrath: 3 })) },
   ],
 
   /* From here the Resto baseline is Windshaper (shipped). Tank fight, 120 s. */

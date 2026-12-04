@@ -866,23 +866,46 @@ const ROGUE_HEMO_TALENTS: TalentAllocation = {
  * usable spell cap WITH it.
  * ============================================================================
  */
+/*
+ * ============================================================================
+ * RESPECCED AT THE 2026-11-25 CHANGES (client 1.60.1.71139), AND THE SPREAD IS
+ * OURS. Improved Starfire went 5 ranks to 2 ("if you had 3 or more points in
+ * it, all your talent points are reset") and Moonfury left the tree for
+ * Dreamstate, which needs a friendly Innervate target no fight here has.
+ *
+ * BALANCE IS THE SAME CORE AT 33, renamed where the client renamed it:
+ * Starlight Wrath was Improved Wrath, Moon and Stars was Improved Moonfire.
+ * Moonfury's +10% Arcane and Nature now comes from Moonkin Form itself, and
+ * Starfire's half second from Starlight Wrath rather than Improved Starfire.
+ *
+ * THE EIGHTEEN FREED POINTS GO TO RESTORATION, which is what is left that a
+ * Moonkin can read: Heart of the Wild 5 (+10% Intellect) and Reflection 3 (50%
+ * of mana regeneration while casting, for the owner's longer-than-a-minute
+ * rule), beside the Nature's Focus 5 and Naturalist 5 it already carried. The
+ * Balance alternatives -- Improved Entangling Roots, Overgrowth, Dreamstate --
+ * do nothing here. A question for the owner, not a ruling.
+ * ============================================================================
+ */
 const DRUID_MOONKIN_TALENTS: TalentAllocation = {
-  improved_wrath: 5,
+  // Balance, 33
+  starlight_wrath: 5,
   genesis: 5,
   moonglow: 3,
-  improved_moonfire: 2,
+  moon_and_stars: 2,
   nature_s_majesty: 2,
   nature_s_reach: 2,
   nature_s_splendor: 1,
   insect_swarm: 1,
   vengeance: 5,
-  improved_starfire: 5,
+  improved_starfire: 2,
   nature_s_grace: 1,
   eclipse: 3,
-  moonfury: 5,
   moonkin_form: 1,
+  // Restoration, 18
   nature_s_focus: 5,
+  heart_of_the_wild: 5,
   naturalist: 5,
+  reflection: 3,
 };
 
 /**
@@ -1315,7 +1338,8 @@ const PRIEST_DISCIPLINE_TALENTS: TalentAllocation = {
 const DRUID_RESTORATION_TALENTS: TalentAllocation = {
   // Balance, 11
   genesis: 5,
-  improved_moonfire: 2,
+  // Moon and Stars was Improved Moonfire until 1.60.1.71139.
+  moon_and_stars: 2,
   nature_s_majesty: 2,
   nature_s_reach: 1,
   nature_s_splendor: 1,

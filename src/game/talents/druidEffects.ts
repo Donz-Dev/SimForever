@@ -44,9 +44,16 @@ import { LEADER_OF_THE_PACK_AURA_ID, MOONKIN_AURA_ID } from '../auras/druid';
 export const DRUID_TALENT_EFFECTS: Readonly<Record<string, TalentEffects>> = {
   // --- Balance -------------------------------------------------------------
 
-  improved_wrath: [
+  /*
+   * STARLIGHT WRATH, which was Improved Wrath until the 2026-11-25 changes
+   * (client 1.60.1.71139): "Reduces the cast time of your Wrath AND STARFIRE
+   * spells by 0.5 sec and the Mana cost of your Wrath spell by 50%." The
+   * Starfire half is the one Improved Starfire used to carry.
+   */
+  starlight_wrath: [
     { kind: 'abilityCastTime', abilityId: 'wrath' },
-    // The SECOND value: "and its Mana cost by 50%". Index 0 is the half second.
+    { kind: 'abilityCastTime', abilityId: 'starfire' },
+    // The SECOND value: "the Mana cost of your Wrath spell by 50%". Index 0 is the half second.
     { kind: 'grantCastModifier', abilityIds: ['wrath'], property: 'costFraction', valueIndex: 1 },
   ],
 
@@ -79,9 +86,19 @@ export const DRUID_TALENT_EFFECTS: Readonly<Record<string, TalentEffects>> = {
     },
   ],
 
-  improved_moonfire: [
+  /*
+   * MOON AND STARS, which was Improved Moonfire until 1.60.1.71139. Its new
+   * clause -- "gives your Starfire spell a {1}% chance not to lose casting time
+   * from taking damage" -- is cast pushback, which is ruled out of scope.
+   */
+  moon_and_stars: [
     { kind: 'abilityDamage', abilityId: 'moonfire' },
     { kind: 'abilityCrit', abilityId: 'moonfire' },
+    {
+      kind: 'unmodelled',
+      scope: 'castPushback',
+      reason: 'Its Starfire clause avoids losing casting time from damage taken.',
+    },
   ],
 
   nature_s_majesty: [
@@ -176,9 +193,13 @@ export const DRUID_TALENT_EFFECTS: Readonly<Record<string, TalentEffects>> = {
    */
   vengeance: [{ kind: 'schoolCritDamage', schools: ['arcane', 'nature'] }],
 
+  /*
+   * TWO RANKS AND ONLY A STUN SINCE 1.60.1.71139: "Your Starfire spell has a
+   * 8/15% chance to stun its target for 3 sec." Its Starfire cast-time half
+   * moved to Starlight Wrath, so this talent does nothing a fight here can see.
+   */
   improved_starfire: [
-    { kind: 'abilityCastTime', abilityId: 'starfire' },
-    { kind: 'unmodelled', scope: 'crowdControl', reason: 'Its 15% stun is out of scope, as every stun is.' },
+    { kind: 'unmodelled', scope: 'crowdControl', reason: 'Its Starfire stun is out of scope, as every stun is.' },
   ],
 
   overgrowth: [{ kind: 'unmodelled', scope: 'crowdControl', reason: 'Entangling Roots targets.' }],
@@ -211,10 +232,28 @@ export const DRUID_TALENT_EFFECTS: Readonly<Record<string, TalentEffects>> = {
      * talent hands over is the per-rank half second -- 0.17, 0.33, 0.5 -- as
      * the SECOND value in its row. Index 0 is the "next 2 Starfires" count.
      */
-    { kind: 'abilityBonus', abilityId: 'wrath', key: 'eclipseReductionSeconds', valueIndex: 1 },
+    /*
+     * THE ROW GAINED A NUMBER AT THE FRONT at 1.60.1.71139 -- "Increases the
+     * critical strike chance of your Wrath spell by 7/13/20%" -- so every old
+     * index moved up one: the half second is index 2 now, not 1.
+     */
+    { kind: 'abilityBonus', abilityId: 'wrath', key: 'eclipseReductionSeconds', valueIndex: 2 },
+    // "...at all times": a standing crit on Wrath, index 0.
+    { kind: 'abilityCrit', abilityId: 'wrath', valueIndex: 0 },
   ],
 
-  moonfury: [{ kind: 'schoolDamage', schools: ['arcane', 'nature'] }],
+  /*
+   * DREAMSTATE REPLACED MOONFURY at 1.60.1.71139: "When you cast Innervate on
+   * a target other than yourself, you gain 100% of the effect as well." There
+   * is no other friendly target in any encounter here, and Moonfury's +10% to
+   * Arcane and Nature moved onto Moonkin Form.
+   */
+  dreamstate: [
+    {
+      kind: 'unmodelled',
+      reason: 'Innervate cast on ANOTHER target; no encounter here has a friendly target to cast it on.',
+    },
+  ],
 
   /*
    * "Transforms the Druid into Moonkin Form. While in this form, the armor
@@ -256,6 +295,12 @@ export const DRUID_TALENT_EFFECTS: Readonly<Record<string, TalentEffects>> = {
   moonkin_form: [
     { kind: 'grantAura', auraId: MOONKIN_AURA_ID, requires: { styles: ['moonkin'] } },
     { kind: 'itemArmorPercent' },
+    /*
+     * "increasing Arcane and Nature damage done by 10%", new at 1.60.1.71139
+     * and the figure Moonfury used to carry. IN THE FORM ONLY, like the aura.
+     * Index 2, hand-filled: a single-rank row has no {0} to match.
+     */
+    { kind: 'schoolDamage', schools: ['arcane', 'nature'], valueIndex: 2, requires: { styles: ['moonkin'] } },
   ],
 
   // --- Feral Combat --------------------------------------------------------

@@ -358,7 +358,8 @@ describe("Moonkin Form's third clause", () => {
      * True when written, and specific enough to find the day the proc landed.
      */
     expect(DRUID_TALENT_EFFECTS.moonkin_form.some((e) => e.kind === 'unmodelled')).toBe(false);
-    // And the two clauses that DO apply are still both there.
-    expect(DRUID_TALENT_EFFECTS.moonkin_form).toHaveLength(2);
+    // And the clauses that DO apply are all there: the aura, the armor, and
+    // since 1.60.1.71139 the +10% Arcane and Nature damage.
+    expect(DRUID_TALENT_EFFECTS.moonkin_form).toHaveLength(3);
   });
 });

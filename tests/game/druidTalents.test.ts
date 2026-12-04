@@ -1174,11 +1174,13 @@ describe('Thick Hide is armor per level and per excess defense point', () => {
    * mechanism, rather than as a damage figure it does not move.
    * --------------------------------------------------------------------------
    */
-  it('gives the Bear 3 armor a level and 2 an excess defense point', () => {
+  it('gives the Bear 3 armor a level and 3 an excess defense point', () => {
     const perLevel = talentNumber('druid', 'thick_hide', 3, 0)!;
     const perDefense = talentNumber('druid', 'thick_hide', 3, 1)!;
     expect(perLevel).toBe(3);
-    expect(perDefense).toBe(2);
+    // 3 since client 1.60.1.71139 ("another 3.00 base Armor"), 2 before --
+    // a change in no patch note, found by the capture.
+    expect(perDefense).toBe(3);
     expect(PRESETS_BY_ID.get('druid_bear')!.build().talents.thick_hide).toBe(3);
 
     const bear = druid('druid_bear', 'bear');
@@ -1356,7 +1358,9 @@ describe('what is left, and it is three talents', () => {
       .sort();
     // BLOOM SINCE 1.60.1.70707: a heal on a heal over time's expiry, and not
     // declared because no preset takes it -- a gap rather than a ruling.
-    expect(live).toEqual(['bloom', 'furor', 'natural_shapeshifter']);
+    // DREAMSTATE SINCE 1.60.1.71139: Innervate cast on another target, and no
+    // encounter has a friendly one -- a gap, not a ruling.
+    expect(live).toEqual(['bloom', 'dreamstate', 'furor', 'natural_shapeshifter']);
   });
 
   it('declares an effect for all 52 and reaches every aura it names', () => {

@@ -107,6 +107,62 @@ figures the owner measured rather than this repository -- see **The baseline is
 the owner's now** below, which also says which rows of the table further down
 are stale.
 
+## Round 96: the 2026-11-25 Druid changes, client 1.60.1.71139
+
+Round one. Leave room for a second.
+
+| | what it was | largest effect |
+| --- | --- | --- |
+| 1 | the owner's seven notes, plus two talent changes the capture found | Moonkin **+34.9** at 60 s, **+57.8** at 180 s |
+
+**THE SOURCE IS `foreverchanges.pro/talents/druid` AT 1.60.1.71139**, read off
+the page's own `trees` payload into the existing capture shape, hashed in the
+browser and again on disk: `tools/data/foreverchanges-druid-talents-71139.json`.
+It was imported with `--capture`.
+
+**WHAT CHANGED:**
+
+- **Starlight Wrath** (was Improved Wrath): -0.5 s on Wrath AND Starfire.
+- **Moon and Stars** (was Improved Moonfire): Moonfire's 10% is kept; its new
+  Starfire pushback clause is `castPushback`, which is out of scope.
+- **Eclipse:** +7/13/20% Wrath crit at all times. Its row gained a number at the
+  FRONT, so the half-second Starfire reduction moved from index 1 to index 2.
+- **Moonkin Form:** +10% Arcane and Nature damage in the form. This is index 2
+  of its hand-filled row.
+- **Improved Starfire:** two ranks, and only a stun (out of scope).
+- **Moonfury is gone; Dreamstate replaces it.** Dreamstate needs a friendly
+  Innervate target, so it is a live gap.
+- **Hurricane** already landed all ten ticks here, so that is a pinned fact and
+  needs no change.
+
+**TWO CHANGES THE NOTES DID NOT MENTION, applied from the client:**
+
+- **Thick Hide** gives 3 armor per surplus defense point, up from 2.
+- **Natural Reaction** gives 10% dodge, up from 5%.
+
+**THE MEASUREMENT**, against `main`:
+
+| | before | after |
+| --- | --- | --- |
+| Moonkin, 60 s | 998.4 | **1037.0** (+38.6 REAL, 300 fights) |
+| Moonkin, 180 s | 951.7 | **1009.5** |
+| Cat | 1159.2 | 1159.2 |
+| Bear damage taken / deaths | 40,612 / 0.01 | **37,914 / 0** |
+| Bear DPS | 496.2 | 492.4 (noise) |
+
+**QUESTIONS FOR THE OWNER:**
+
+1. **The Moonkin respec is ours.** Improved Starfire 5 -> 2 triggered the client's
+   talent reset. Balance keeps the same 33-point core. The 18 freed points went
+   to Heart of the Wild 5 and Reflection 3, beside Nature's Focus 5 and
+   Naturalist 5.
+2. **Lacerate's talent tooltip now reads 20% weapon damage per stack**, while the
+   spellbook's max rank still reads 10%. A talent tooltip shows rank 1, so 10% is
+   kept.
+3. **A saved profile naming `improved_wrath`, `improved_moonfire`, `moonfury` or
+   more than 2 points of `improved_starfire`** loses those points on load. That
+   matches the client's reset; the four presets are updated.
+
 ## Round 95: Rapid Recuperation as a window, and "Use for gear" can overwrite
 
 The owner asked two things.

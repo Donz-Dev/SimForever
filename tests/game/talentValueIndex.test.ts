@@ -347,8 +347,9 @@ describe('Thick Hide is armor per LEVEL and per DEFENSE SKILL, not a share of it
       expect('scale' in effect && effect.scale, effect.kind).toBe(1);
     }
 
-    // Rank 3: 3 armor a level, 2 armor a defense point.
+    // Rank 3: 3 armor a level, 3 armor a defense point.
     expect(talentNumber('druid', 'thick_hide', 3, 0)).toBe(3);
-    expect(talentNumber('druid', 'thick_hide', 3, 1)).toBe(2);
+    // 3 since 1.60.1.71139 ("another 3.00 base Armor"), 2 before.
+    expect(talentNumber('druid', 'thick_hide', 3, 1)).toBe(3);
   });
 });
