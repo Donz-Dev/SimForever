@@ -327,7 +327,9 @@ describe('the passive racials', () => {
   it('gives a Tauren 5% health and nothing else', () => {
     const tauren = createPlayer({ race: 'tauren', characterClass: 'warrior' });
     const unracialled =
-      baseHitPointsFor('tauren', 'warrior') + baseStatsFor('tauren', 'warrior')!.stamina * 10;
+      baseHitPointsFor('tauren', 'warrior') +
+      Math.min(baseStatsFor('tauren', 'warrior')!.stamina, 20) +
+      Math.max(baseStatsFor('tauren', 'warrior')!.stamina - 20, 0) * 15;
     expect(tauren.health.maximum).toBe(Math.round(unracialled * (1 + TAUREN_HEALTH)));
     // Round 79: "no hit chance or critical damage modifiers".
     expect(tauren.stats.get('hitChance')).toBe(0);

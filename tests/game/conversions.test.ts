@@ -18,20 +18,22 @@ import { racialBuild } from '../../src/game/racials';
  * conversions are wrong no matter what the rest of the suite says.
  */
 describe('worked examples from the conversion table', () => {
-  it('Troll Shaman has 2060 hit points', () => {
-    // 1100 base + 96 stamina * 10
+  it('Troll Shaman has 2260 hit points', () => {
+    // 1100 base + 20 stamina * 1 + 76 stamina * 15 -- the owner's 2026-12-04
+    // rule. It was 2060 at 10 a point for every point.
     const player = createPlayer({ race: 'troll', characterClass: 'shaman' });
-    expect(player.health.maximum).toBe(2060);
+    expect(player.health.maximum).toBe(1100 + 20 + 76 * 15);
+    expect(player.health.maximum).toBe(2260);
   });
 
-  it('Night Elf Druid in Bear Form has 3233 hit points', () => {
-    // 2543 bear-form base + 69 stamina * 10
+  it('Night Elf Druid in Bear Form has 3298 hit points', () => {
+    // 2543 bear-form base + 20 * 1 + 49 * 15 (3233 at 10 a point)
     const player = createPlayer({
       race: 'night_elf',
       characterClass: 'druid',
       combatStyle: 'bear',
     });
-    expect(player.health.maximum).toBe(3233);
+    expect(player.health.maximum).toBe(2543 + 20 + 49 * 15);
   });
 
   it('Tauren Druid in Caster Form has 104 attack power', () => {
@@ -201,7 +203,7 @@ describe('deriveFromPrimaries', () => {
 
     expect(derived.attackPower).toBe(200); // 100 * 2, base AP not included
     expect(derived.armor).toBe(100); // 50 * 2
-    expect(derived.hitPoints).toBe(100); // 10 * 10
+    expect(derived.hitPoints).toBe(10); // 10 stamina, all inside the first 20: 1 each
     expect(derived.critChance).toBe(2.5); // 50 / 20
   });
 

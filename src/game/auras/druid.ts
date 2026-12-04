@@ -615,8 +615,14 @@ export function ripAura(comboPoints: number): AuraDefinition {
 // ---------------------------------------------------------------------------
 
 /**
- * Lacerate: "75 damage over 15 sec plus 10% weapon damage per existing
- * application", stacking.
+ * Lacerate: "20 damage over 15 sec plus 10% weapon damage per existing
+ * application", stacking -- the talent's own rank 1, spell 1328617.
+ *
+ * 20, NOT THE SPELLBOOK'S 75, by the owner's 2026-12-04 ruling: "Lacerate is
+ * https://www.wowhead.com/forever/spell=1328617/lacerate". That spell is the
+ * rank the talent grants -- 15 rage, 20 over 15 sec (its buff reads "4 damage
+ * every 3 sec"), 10% weapon damage per application, five stacks. The 75 was the
+ * spellbook capture's higher rank, which a Bear never trains.
  *
  * THE STACKING HALF IS NOT MODELLED. `modifiersScaleWithStacks` scales a STAT
  * modifier by the stack count and there is no equivalent for a periodic tick,
@@ -624,7 +630,7 @@ export function ripAura(comboPoints: number): AuraDefinition {
  * does not. Stacks are still tracked, so the day a periodic can read them the
  * number is already there.
  */
-export const LACERATE_TOTAL = 75;
+export const LACERATE_TOTAL = 20;
 export const LACERATE_DURATION_MS = seconds(15);
 export const LACERATE_TICK_INTERVAL_MS = seconds(3);
 export const LACERATE_MAX_STACKS = 5;
