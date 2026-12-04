@@ -351,7 +351,7 @@ question** — the count was wrong for as long as nobody did.
 | --- | --- | --- | --- | --- |
 | Cat | 9/34/8 (then; 9/32/10 since 1.60.1.70707) | **663.3** | `DRUID_CAT` | cat (paws) |
 | Bear | 9/42/0 (then; 9/37/5 since 1.60.1.70707) | **433.6** | `DRUID_BEAR` | bear (paws) |
-| Moonkin | 41/0/10 | **513.4** | `DRUID_MOONKIN` | caster |
+| Moonkin | 41/0/10 (then; 33/0/18 since 1.60.1.71139) | **513.4** | `DRUID_MOONKIN` | caster |
 
 **THESE ARE CURRENT AND THE TABLE USED TO CARRY A "was" COLUMN**, which is gone
 because it had stopped being about this class: the figures moved 656.1 → 716.4,

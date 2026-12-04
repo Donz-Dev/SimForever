@@ -43,17 +43,17 @@ import type { AplEntry } from '../src/game/rotations/apl';
  * cast pushback, which is out of scope.
  */
 const MOONKIN_BALANCE_CORE = {
-  improved_wrath: 5,
-  improved_moonfire: 2,
+  starlight_wrath: 5,
+  moon_and_stars: 2,
   nature_s_majesty: 2,
   nature_s_reach: 2,
   nature_s_splendor: 1,
   insect_swarm: 1,
   vengeance: 5,
-  improved_starfire: 5,
+  improved_starfire: 2, // two ranks since 1.60.1.71139
   nature_s_grace: 1,
   eclipse: 3,
-  moonfury: 5,
+  dreamstate: 5, // was moonfury, removed at 1.60.1.71139
   moonkin_form: 1,
 };
 
@@ -237,7 +237,7 @@ export const VARIANT_GROUPS: Readonly<Record<string, readonly Variant[]>> = {
       label: 'Genesis 5 -> 0, into Feral Instinct (control)',
       apply: tree({
         genesis: 0,
-        improved_wrath: 5,
+        starlight_wrath: 5,
         nature_s_majesty: 2,
         nature_s_reach: 2,
         ...CAT_FERAL_CORE,

@@ -95,18 +95,18 @@ const manaAtLeast = (f: number) => resourceFraction('atLeast', f, 'mana');
 /* ---------------------------------------------------------------- trees */
 
 const MOONKIN_BALANCE = {
-  improved_wrath: 5,
+  starlight_wrath: 5,
   moonglow: 3,
-  improved_moonfire: 2,
+  moon_and_stars: 2,
   nature_s_majesty: 2,
   nature_s_reach: 2,
   nature_s_splendor: 1,
   insect_swarm: 1,
   vengeance: 5,
-  improved_starfire: 5,
+  improved_starfire: 2, // two ranks since 1.60.1.71139
   nature_s_grace: 1,
   eclipse: 3,
-  moonfury: 5,
+  dreamstate: 5, // was moonfury, removed at 1.60.1.71139
   moonkin_form: 1,
 };
 
@@ -130,7 +130,7 @@ const BEAR_BALANCE = { genesis: 5, nature_s_majesty: 2, nature_s_reach: 2 };
 
 const RESTO_BALANCE = {
   genesis: 5,
-  improved_moonfire: 2,
+  moon_and_stars: 2,
   nature_s_majesty: 2,
   nature_s_reach: 1,
   nature_s_splendor: 1,
