@@ -128,6 +128,22 @@ The owner's notes of 2026-12-04.
   because the note says "Classes" and a demon is not one. It is a question for
   the owner.
 
+**MEASURED ON ALL PROFILES**, 300 fights each, against `main`. **27 rows are
+0.0.** The ones that moved, and why:
+
+| | was | now | |
+| --- | --- | --- | --- |
+| Prot Pally | 583.8 | 592.1 | **+8.3 REAL** |
+| Fury Prot | 721.6 | 729.2 | +7.6 noise |
+| Protribution | 591.2 | 596.9 | +5.7 noise |
+| Prot Warr | 605.2 | 609.0 | +3.8 noise |
+| Bear | 492.4 | 485.7 | -6.7 noise |
+| Venom, Combat Mut, Hemo Dagger, Pure Hemo, Seal Twist Ret, Shockadin 2H | | | **+3.9 to +4.2 each** |
+
+**THE +4s ARE TOUCH OF THE GRAVE**: its drain is a share of maximum health,
+and every one of those six is Undead. The tanks move through the health-based
+effects they carry and through rage per blow.
+
 ## Round 96: the 2026-11-25 Druid changes, client 1.60.1.71139
 
 Round one. Leave room for a second.
